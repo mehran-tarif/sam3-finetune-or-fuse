@@ -1,0 +1,9 @@
+data/
+models/
+cache/
+logs/
+__pycache__/
+*.pyc
+*.pt
+*.safetensors
+.DS_Store

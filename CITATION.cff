@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Few-shot plant segmentation: fine-tuning SAM3 versus training-free fusion (code)"
+type: software
+license: MIT
+authors:
+  - family-names: Tarif
+    given-names: Mehran
+    orcid: "https://orcid.org/0009-0003-0951-1800"
+    affiliation: "Department of Computer Science, University of Verona, Verona, Italy"
+  - family-names: Moradi
+    given-names: Fatemeh
+    orcid: "https://orcid.org/0009-0001-6077-7503"
+    affiliation: "Department of Computer Science, University of Verona, Verona, Italy"
+  - family-names: Militello
+    given-names: Marcello
+    orcid: "https://orcid.org/0000-0001-5156-6643"
+    affiliation: "Istituto Regionale per la Floricoltura (IRF), Sanremo, Italy"
+  - family-names: Quaglia
+    given-names: Davide
+    orcid: "https://orcid.org/0000-0002-0775-939X"
+    affiliation: "Department of Computer Science, University of Verona, Verona, Italy"
+repository-code: "https://github.com/mehran-tarif/sam3-finetune-or-fuse"
+version: "1.0.0"

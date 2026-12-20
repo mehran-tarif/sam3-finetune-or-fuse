@@ -1,0 +1,1467 @@
+{
+ "5_0": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "Minariajaebi048_jpg.rf.07e500e96b0b0267edd0274129639c3f"
+   ],
+   [
+    "passion_flower_95_jpg.rf.43f8e31600965f8984957f314a137c71"
+   ],
+   [
+    "rose_126_jpg.rf.55f392cc1407ed17abd75eab851befbc"
+   ],
+   [
+    "monkshood_5_jpg.rf.111eeb209e4a5668e91b8d247903c745"
+   ],
+   [
+    "camellia_81_jpg.rf.af07600507ef4d625d45ae9e2530de2b"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.517,
+     0.032
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.298,
+     0.033
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.362,
+     0.037
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.174,
+     0.03
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.129,
+     0.044
+    ]
+   }
+  }
+ },
+ "5_1": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "water_lily_165_jpg.rf.2e20749136093608f084628d74eb15a1"
+   ],
+   [
+    "pincushion_flower_9_jpg.rf.25d0c83614eee06fc5018ed697cda5fe"
+   ],
+   [
+    "watercress_105_jpg.rf.df3322de04bf50dbba6bea3e49cb11e6"
+   ],
+   [
+    "water_lily_92_jpg.rf.3e8086739028d78f30a61586931db8b8"
+   ],
+   [
+    "frangipani_110_jpg.rf.05e81c6e72a0999991e34acfeb3b904f"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.214,
+     0.038
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.223,
+     0.038
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.365,
+     0.041
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.21,
+     0.037
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.053,
+     0.027
+    ]
+   }
+  }
+ },
+ "5_2": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "red_ginger_14_jpg.rf.f8a067e537a701fd8797aa1fe205dd02"
+   ],
+   [
+    "colt-s_foot_16_jpg.rf.521d512c3adccff8bb6dc47f6393046e"
+   ],
+   [
+    "osteospermum_24_jpg.rf.ef606c6a3daabbd1fcd11080e7b9f870"
+   ],
+   [
+    "Dalnancho014_jpg.rf.b44e35bf136d490b230aca47f34c01b3"
+   ],
+   [
+    "Acaulis014_jpg.rf.b3b4df2c7f69a5fe1805f7ddcb39f11b"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.141,
+     0.051
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.156,
+     0.049
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.132,
+     0.045
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.122,
+     0.046
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.121,
+     0.042
+    ]
+   }
+  }
+ },
+ "5_3": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "osteospermum_16_jpg.rf.c53459d740fbde50a9630373575e130a"
+   ],
+   [
+    "anthurium_87_jpg.rf.2224824c204af879150c0567c8b7afc5"
+   ],
+   [
+    "cyclamen_40_jpg.rf.ac250447ab0a8d599060ee1be7294e95"
+   ],
+   [
+    "petunia_142_jpg.rf.44939fd46f90a4be3b69057e60c7979d"
+   ],
+   [
+    "wallflower_140_jpg.rf.61f4463c7c4b31c7da6b929e52c6fa36"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.542,
+     0.057
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.302,
+     0.049
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.481,
+     0.061
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.393,
+     0.059
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.404,
+     0.06
+    ]
+   }
+  }
+ },
+ "5_4": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "hippeastrum_50_jpg.rf.6e3adedea184ad74096ed570955ce1a1"
+   ],
+   [
+    "Suseonhwa014_jpg.rf.85f2b2dae8b56a306107bbaba8c6dc8b"
+   ],
+   [
+    "wild_pansy_59_jpg.rf.6f9a95431783015dfb380565de514632"
+   ],
+   [
+    "cyclamen_103_jpg.rf.4d160786318d99f81081e361a9c667ae"
+   ],
+   [
+    "japanese_anemone_15_jpg.rf.da1355a5bc3ec97fcaa04fb643e80a09"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.194,
+     0.029
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.191,
+     0.037
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.195,
+     0.036
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.078,
+     0.036
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.214,
+     0.039
+    ]
+   }
+  }
+ },
+ "10_0": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "barbeton_daisy_99_jpg.rf.7f181fda09d6aa12379a30c7ed3ad513",
+    "hibiscus_74_jpg.rf.6ed337bf1afa97d7e88120c6291ad8fe"
+   ],
+   [
+    "thorn_apple_39_jpg.rf.21d3405abc5a26ac31dc221d3d1a4085",
+    "NorangGgotchangpo032_jpg.rf.29da19d99fba835f74d02df2bb1ceb62"
+   ],
+   [
+    "Chamnahree025_jpg.rf.bc3b12389e6aeae1483971102baac2bb",
+    "wild_pansy_18_jpg.rf.65ac7d4aa6dd1102f02b68c7fc8e7856"
+   ],
+   [
+    "Dalnancho003_jpg.rf.8f87159c9916b82a7ce9ace994ad3bcf",
+    "Acaulis010_jpg.rf.cb82859d78753ab495269a6fca1ee98f"
+   ],
+   [
+    "frangipani_149_jpg.rf.ddde599bae90efd0a4727717ddbeebb6",
+    "columbine_16_jpg.rf.0bb2d91453f1b1b3818436497e2c8f3b"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.299,
+     0.062
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.228,
+     0.05
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.234,
+     0.06
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.2,
+     0.04
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.271,
+     0.054
+    ]
+   }
+  }
+ },
+ "10_1": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "Geuknakjo035_jpg.rf.371d625c31c34a6c9831e324bd937275",
+    "columbine_41_jpg.rf.902d6c4a167b394cf95fd767201e0c01"
+   ],
+   [
+    "Suseonhwa033_jpg.rf.a92479ae741da68221fa60df829a0745",
+    "mexican_petunia_36_jpg.rf.b3dfd46956a40f4d9ae66d53c19dbf49"
+   ],
+   [
+    "petunia_200_jpg.rf.6b8166bcde911a80bd369d23d0bc68f5",
+    "Geumeocho050_jpg.rf.4e1bdc83320d16c6bff3bcbb8e04f7f9"
+   ],
+   [
+    "NorangGgotchangpo032_jpg.rf.29da19d99fba835f74d02df2bb1ceb62",
+    "wild_pansy_47_jpg.rf.9312deadd46c40be8daf17b8f87856c7"
+   ],
+   [
+    "water_lily_42_jpg.rf.34226cd1c06bf2d336857bb054b5fdd0",
+    "pincushion_flower_52_jpg.rf.cc7d8f4f3146284b9fcbe1d76406b241"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.198,
+     0.046
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.392,
+     0.048
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.329,
+     0.048
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.358,
+     0.057
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.261,
+     0.053
+    ]
+   }
+  }
+ },
+ "10_2": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "Marigold041_jpg.rf.21f988a7338fe35a4d739982b7f58a4a",
+    "Curcuma033_jpg.rf.2b2d19ca09ba3bd9c08222aa94edc5dd"
+   ],
+   [
+    "thorn_apple_54_jpg.rf.088a5c6373e3a1495f659bd1a408e8ca",
+    "camellia_51_jpg.rf.74ac8964c8c391038da703e02546d47d"
+   ],
+   [
+    "cautleya_spicata_12_jpg.rf.0f7bf9061ba3c1a8b4968f54cf584c5c",
+    "Artichoke060_jpg.rf.5fd524b29d62bcdeaa507724534a55ff"
+   ],
+   [
+    "passion_flower_206_jpg.rf.ee8c16d4b03cbdb9ef15171cdca48125",
+    "geranium_87_jpg.rf.ff7c6dc2832a96415f93fd9daa29c7a5"
+   ],
+   [
+    "mexican_petunia_33_jpg.rf.13c4d9d85e17f7ad07065a44ad7ea2d0",
+    "common_dandelion_33_jpg.rf.b5fce9035b863bb107594a1c53b7a08e"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.513,
+     0.056
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.567,
+     0.056
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.41,
+     0.047
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.57,
+     0.057
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.465,
+     0.049
+    ]
+   }
+  }
+ },
+ "10_3": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "blanket_flower_26_jpg.rf.d1d9e5ec91350e53616b6b4a25f90e3b",
+    "ball_moss_21_jpg.rf.b424a279722fa29234a950b8add20c83"
+   ],
+   [
+    "ruby-lipped_cattleya_34_jpg.rf.b68cc5cd43125136c96dd8bb06eb2933",
+    "columbine_1_jpg.rf.7e7f110b9bc4835a6415c031bdb13863"
+   ],
+   [
+    "pincushion_flower_52_jpg.rf.cc7d8f4f3146284b9fcbe1d76406b241",
+    "frangipani_60_jpg.rf.732602a6103ab8a675f7c537e4c9ab62"
+   ],
+   [
+    "passion_flower_95_jpg.rf.43f8e31600965f8984957f314a137c71",
+    "Acaulis014_jpg.rf.b3b4df2c7f69a5fe1805f7ddcb39f11b"
+   ],
+   [
+    "prince_of_wales_feathers_24_jpg.rf.24ccefbc72830ef5a161a978a9365333",
+    "anthurium_57_jpg.rf.63a3fcd35adadc51d1702838e2ab2c2f"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.267,
+     0.056
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.486,
+     0.052
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.378,
+     0.056
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.479,
+     0.053
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.514,
+     0.054
+    ]
+   }
+  }
+ },
+ "10_4": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "cyclamen_34_jpg.rf.2c7a17d0404c5ccdf8a135b70b85c253",
+    "barbeton_daisy_99_jpg.rf.7f181fda09d6aa12379a30c7ed3ad513"
+   ],
+   [
+    "anthurium_14_jpg.rf.a4c9a4f4ef92ef173d15d111f0270142",
+    "silverbush_42_jpg.rf.a31491126869382b0d1ac01bbe502893"
+   ],
+   [
+    "Minariajaebi029_jpg.rf.c1c3a0edf164a065d02bd21584929a71",
+    "Dalnancho003_jpg.rf.8f87159c9916b82a7ce9ace994ad3bcf"
+   ],
+   [
+    "wallflower_12_jpg.rf.137ff25bd15aa9173ac91b62ce8ccd8b",
+    "wallflower_1_jpg.rf.62d921569d9a62fc703c6d2594fe8c10"
+   ],
+   [
+    "Geummaehwa016_jpg.rf.7daf23d4e0c8b29905451ccb10c68cc0",
+    "osteospermum_24_jpg.rf.ef606c6a3daabbd1fcd11080e7b9f870"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.285,
+     0.147
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.308,
+     0.078
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.144,
+     0.046
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.247,
+     0.046
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.332,
+     0.044
+    ]
+   }
+  }
+ },
+ "20_0": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "clematis_27_jpg.rf.0d7365003f8c8cdfac9fc075be0cfba0",
+    "ruby-lipped_cattleya_27_jpg.rf.4f78aab45e78fa60b38b147343bad73e",
+    "pink_primrose024_jpg.rf.088a5b9ecde971860e67549884ab5bb6",
+    "morning_glory_67_jpg.rf.d3574e60165bac75a4491a3b508a28a5"
+   ],
+   [
+    "pink-yellow_dahlia_84_jpg.rf.9aa10965b2b779adf2e0ffe4e8af30ba",
+    "Muskari005_jpg.rf.c5c9f146666cc85fa2957f788a25cad4",
+    "mexican_petunia_77_jpg.rf.cb5e37d467c49f42f821aecb2d56b96d",
+    "water_lily_148_jpg.rf.ac3b21f9172fe687dbdc564c58df55ac"
+   ],
+   [
+    "rose_9_jpg.rf.1d69691e748864131bd37145f71892f9",
+    "foxglove_115_jpg.rf.3eb9bee444a09c5063b5cf6ba06a837f",
+    "camellia_81_jpg.rf.af07600507ef4d625d45ae9e2530de2b",
+    "wild_pansy_43_jpg.rf.fa516ac211ce91992c2fd29394350813"
+   ],
+   [
+    "foxglove_101_jpg.rf.fe5848ddb4b72a13573b95414ef38e1e",
+    "bearded_iris_11_jpg.rf.e9866f0febef844ad0ef47c922ae9d78",
+    "passion_flower_24_jpg.rf.915eecde2bb889784e8b899ead3fe4bc",
+    "rose_112_jpg.rf.8912887e8d3f92923ec2e13c68e630e6"
+   ],
+   [
+    "Alstroemeria062_jpg.rf.fed32cfcf750ad3663f97f54f6fd3257",
+    "morning_glory_10_jpg.rf.3aa5ee70cf83f33d497a0b0757c6488a",
+    "watercress_160_jpg.rf.324bdaf1fb41da9ae2b1e077e2c26208",
+    "anthurium_57_jpg.rf.63a3fcd35adadc51d1702838e2ab2c2f"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.338,
+     0.08
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.449,
+     0.065
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.322,
+     0.081
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.367,
+     0.052
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.619,
+     0.074
+    ]
+   }
+  }
+ },
+ "20_1": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "wild_pansy_47_jpg.rf.9312deadd46c40be8daf17b8f87856c7",
+    "water_lily_68_jpg.rf.668639a1784232380a8634b37ff84635",
+    "hibiscus_90_jpg.rf.9d29795d4d68009b17154ce681023969",
+    "passion_flower_121_jpg.rf.1917225c7322eeac6a25d74fb9c01875"
+   ],
+   [
+    "pincushion_flower_9_jpg.rf.25d0c83614eee06fc5018ed697cda5fe",
+    "ruby-lipped_cattleya_34_jpg.rf.b68cc5cd43125136c96dd8bb06eb2933",
+    "cyclamen_34_jpg.rf.2c7a17d0404c5ccdf8a135b70b85c253",
+    "hibiscus_111_jpg.rf.6b69e8586f19dee19ea4c5c6d4260215"
+   ],
+   [
+    "mexican_petunia_77_jpg.rf.cb5e37d467c49f42f821aecb2d56b96d",
+    "wild_pansy_18_jpg.rf.65ac7d4aa6dd1102f02b68c7fc8e7856",
+    "watercress_160_jpg.rf.324bdaf1fb41da9ae2b1e077e2c26208",
+    "sword_lily_53_jpg.rf.6219f1fdea38af395f0ff2677e0cbeb1"
+   ],
+   [
+    "primula_18_jpg.rf.f985a8a3f2be8d02c5e662c6e4b4b91b",
+    "pink_primrose024_jpg.rf.088a5b9ecde971860e67549884ab5bb6",
+    "water_lily_92_jpg.rf.3e8086739028d78f30a61586931db8b8",
+    "japanese_anemone_43_jpg.rf.1638e04d39217977dd6ad1d5042a4398"
+   ],
+   [
+    "columbine_1_jpg.rf.7e7f110b9bc4835a6415c031bdb13863",
+    "Geumeocho050_jpg.rf.4e1bdc83320d16c6bff3bcbb8e04f7f9",
+    "wallflower_152_jpg.rf.a126db0572e88618174175fedec6cb7c",
+    "monkshood_42_jpg.rf.2925d30e742af1ddaea3e73953e807fd"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.425,
+     0.214
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.388,
+     0.065
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.284,
+     0.069
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.317,
+     0.27
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.266,
+     0.067
+    ]
+   }
+  }
+ },
+ "20_2": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "cyclamen_26_jpg.rf.ed292b9427eb127d441c68a775ee9941",
+    "columbine_16_jpg.rf.0bb2d91453f1b1b3818436497e2c8f3b",
+    "anthurium_40_jpg.rf.2e546cdcd3df1cc795b2e22e30b1b723",
+    "foxglove_101_jpg.rf.fe5848ddb4b72a13573b95414ef38e1e"
+   ],
+   [
+    "wild_pansy_59_jpg.rf.6f9a95431783015dfb380565de514632",
+    "Lentenrose015_jpg.rf.1296f155d9f505106faef312477c3301",
+    "Alstroemeria069_jpg.rf.cc9501dbf684a67b12a01054447a70e2",
+    "petunia_157_jpg.rf.6d41f6899950f773136a6391c1444667"
+   ],
+   [
+    "Minariajaebi029_jpg.rf.c1c3a0edf164a065d02bd21584929a71",
+    "petunia_114_jpg.rf.90f48f2ea0fb60cc7bbbb3a3252a98f7",
+    "japanese_anemone_27_jpg.rf.7ea4eef00fd3731eb199e8b280fece7d",
+    "rose_128_jpg.rf.1ea4c8334dbc03ebfcee37881306d2a6"
+   ],
+   [
+    "ball_moss_31_jpg.rf.ab0bb00c033c54840438f615b39c61d7",
+    "red_ginger_1_jpg.rf.094872627f2db502aea6dc1d50ccc05f",
+    "sunflower_47_jpg.rf.4ab11c1116509ad60275329fc4a8798e",
+    "geranium_46_jpg.rf.b137a581109a6f47205811d0ef7f9d44"
+   ],
+   [
+    "rose_40_jpg.rf.d01eb231b11640a460c1830ace4fa264",
+    "water_lily_42_jpg.rf.34226cd1c06bf2d336857bb054b5fdd0",
+    "sunflower_50_jpg.rf.4ae6ef916fcb1563fddfb39fa810633a",
+    "pink_primrose_11_jpg.rf.8ee937181ae2b3d3a81782239d4f64c2"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.303,
+     0.066
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.331,
+     0.077
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.224,
+     0.15
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.432,
+     0.07
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.487,
+     0.09
+    ]
+   }
+  }
+ },
+ "20_3": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "californian_poppy_71_jpg.rf.5b33c12a6afb1075b89275d469825870",
+    "morning_glory_74_jpg.rf.d48bb1dd8880b7fb06c575f237f60d45",
+    "californian_poppy_7_jpg.rf.8908fefc355c004fbc2f99780a8dbfdd",
+    "Carnation042_jpg.rf.a90f72cd10a31f00b1b3f1bee708f7e3"
+   ],
+   [
+    "passion_flower_24_jpg.rf.915eecde2bb889784e8b899ead3fe4bc",
+    "anthurium_87_jpg.rf.2224824c204af879150c0567c8b7afc5",
+    "frangipani_19_jpg.rf.2e8e9ad574057314671058949d4d8c7f",
+    "FranceGukhwa019_jpg.rf.eeb3c1c075e7c72c648f3bf9f7b79f7f"
+   ],
+   [
+    "wallflower_1_jpg.rf.62d921569d9a62fc703c6d2594fe8c10",
+    "black-eyed_susan_10_jpg.rf.d94c6d93b59afe430949f05fbd711b35",
+    "japanese_anemone_15_jpg.rf.da1355a5bc3ec97fcaa04fb643e80a09",
+    "wild_pansy_18_jpg.rf.65ac7d4aa6dd1102f02b68c7fc8e7856"
+   ],
+   [
+    "Minariajaebi029_jpg.rf.c1c3a0edf164a065d02bd21584929a71",
+    "Geumeocho067_jpg.rf.85b2b0ea50d59340a8fc186ae5cf0e68",
+    "Fritillaria018_jpg.rf.1739878bcff3d11a8a033f7f8d7f6cfe",
+    "Chamnahree025_jpg.rf.bc3b12389e6aeae1483971102baac2bb"
+   ],
+   [
+    "Nigella008_jpg.rf.4d83da3bf4070bc6e619cc2ca08127c3",
+    "water_lily_165_jpg.rf.2e20749136093608f084628d74eb15a1",
+    "passion_flower_95_jpg.rf.43f8e31600965f8984957f314a137c71",
+    "Fritillaria063_jpg.rf.31d5cf191607afe3ef4781a46626e746"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.626,
+     0.081
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.384,
+     0.054
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.455,
+     0.085
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.211,
+     0.061
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.306,
+     0.073
+    ]
+   }
+  }
+ },
+ "20_4": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "canterbury_bells_37_jpg.rf.6cab090256baefc5cf495002ec54c728",
+    "Lentenrose033_jpg.rf.8f185c5e81b57f49383f0796cedd9e11",
+    "Geummaehwa021_jpg.rf.91e3a4b843e291debc726b50bc6dea18",
+    "alpine_sea_holly_15_jpg.rf.6cee0e621be21e67318e418b71605795"
+   ],
+   [
+    "Fritillaria043_jpg.rf.12ccb83a92d6912a70798f664922d86d",
+    "colt-s_foot_59_jpg.rf.4498db900d1dab8cdce77667cf2497a3",
+    "columbine_16_jpg.rf.0bb2d91453f1b1b3818436497e2c8f3b",
+    "pink-yellow_dahlia_84_jpg.rf.9aa10965b2b779adf2e0ffe4e8af30ba"
+   ],
+   [
+    "petunia_114_jpg.rf.90f48f2ea0fb60cc7bbbb3a3252a98f7",
+    "ball_moss_31_jpg.rf.ab0bb00c033c54840438f615b39c61d7",
+    "bishop_of_llandaff_95_jpg.rf.d74f247613e331ed021b5a6287c35721",
+    "passion_flower_50_jpg.rf.deb5c29b0770411689bc546868b7e28c"
+   ],
+   [
+    "black-eyed_susan_37_jpg.rf.a7d7e0af2607f0b76e4f8d7672a11240",
+    "barbeton_daisy_73_jpg.rf.81176dda19477903f2df0e83b1c4ddf4",
+    "water_lily_57_jpg.rf.696209fe4500f368ab1651b223cd0221",
+    "thorn_apple_54_jpg.rf.088a5c6373e3a1495f659bd1a408e8ca"
+   ],
+   [
+    "cape_flower_89_jpg.rf.e6ec0ac176d4038ccd293d1b9835a540",
+    "Cosmos011_jpg.rf.e0a118bba883f27b580e410b9429aac9",
+    "gazania_66_jpg.rf.ab0f9a68305cb28ffda0b084669f7464",
+    "sword_lily_61_jpg.rf.69c713e201fc14743146aaed0c03f400"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.175,
+     0.081
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.302,
+     0.077
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.235,
+     0.101
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.252,
+     0.137
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.165,
+     0.058
+    ]
+   }
+  }
+ },
+ "50_0": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "thorn_apple_17_jpg.rf.9a444443a3ba0c023907e1f6404be642",
+    "blanket_flower_26_jpg.rf.d1d9e5ec91350e53616b6b4a25f90e3b",
+    "Lentenrose015_jpg.rf.1296f155d9f505106faef312477c3301",
+    "sunflower_50_jpg.rf.4ae6ef916fcb1563fddfb39fa810633a",
+    "wallflower_130_jpg.rf.6496f13184c7bbcfbb6fe0efe4666641",
+    "cape_flower_19_jpg.rf.8bfc4050ef4db751c744bbc3102e6f34",
+    "gaura_9_jpg.rf.a355163d64e23a1084464adc6d12e80c",
+    "anthurium_14_jpg.rf.a4c9a4f4ef92ef173d15d111f0270142",
+    "camellia_81_jpg.rf.af07600507ef4d625d45ae9e2530de2b",
+    "watercress_28_jpg.rf.e3f3020d065739f324f3984fee586585"
+   ],
+   [
+    "watercress_104_jpg.rf.0f96b25a09697360c4744f3695f149fb",
+    "rose_48_jpg.rf.8543819143b6ba58f6c99affb1645247",
+    "cyclamen_45_jpg.rf.1b4134a0b7318bb9d9cc029dd834b05b",
+    "rose_112_jpg.rf.8912887e8d3f92923ec2e13c68e630e6",
+    "tree_mallow_25_jpg.rf.07cdb3f057be561f685491c32d26bb28",
+    "bishop_of_llandaff_89_jpg.rf.0d5e1148a6d85910e414bd7463c44941",
+    "gazania_66_jpg.rf.ab0f9a68305cb28ffda0b084669f7464",
+    "anthurium_40_jpg.rf.2e546cdcd3df1cc795b2e22e30b1b723",
+    "NorangGgotchangpo032_jpg.rf.29da19d99fba835f74d02df2bb1ceb62",
+    "petunia_200_jpg.rf.6b8166bcde911a80bd369d23d0bc68f5"
+   ],
+   [
+    "californian_poppy_20_jpg.rf.b1d4f9fa58309e4e7abeb40725c77784",
+    "osteospermum_7_jpg.rf.b54783bb43e42a712a8efa3d27a2c4e6",
+    "wallflower_12_jpg.rf.137ff25bd15aa9173ac91b62ce8ccd8b",
+    "Artichoke060_jpg.rf.5fd524b29d62bcdeaa507724534a55ff",
+    "Poinsettia058_jpg.rf.725fa906a5e749989b1393db853fe247",
+    "japanese_anemone_43_jpg.rf.1638e04d39217977dd6ad1d5042a4398",
+    "rose_40_jpg.rf.d01eb231b11640a460c1830ace4fa264",
+    "mexican_petunia_77_jpg.rf.cb5e37d467c49f42f821aecb2d56b96d",
+    "bearded_iris_3_jpg.rf.8632c402b56274a69fe274b0d9f2ee25",
+    "camellia_51_jpg.rf.74ac8964c8c391038da703e02546d47d"
+   ],
+   [
+    "sunflower_57_jpg.rf.be7c1dfb309187b882c76ff7c819fbdf",
+    "water_lily_92_jpg.rf.3e8086739028d78f30a61586931db8b8",
+    "rose_12_jpg.rf.7e982c7b775b72100f29e53a612af1be",
+    "watercress_40_jpg.rf.97624bf58b09f351f41c4afe69e9771c",
+    "pink_primrose024_jpg.rf.088a5b9ecde971860e67549884ab5bb6",
+    "pink-yellow_dahlia_66_jpg.rf.6c63a4dd910b34cc042ada6e686ee81d",
+    "Fritillaria018_jpg.rf.1739878bcff3d11a8a033f7f8d7f6cfe",
+    "primula_18_jpg.rf.f985a8a3f2be8d02c5e662c6e4b4b91b",
+    "rose_30_jpg.rf.b57e02a573b88b953afd8191c67a24c2",
+    "foxglove_50_jpg.rf.09c6dd3b797a3ca34d7f6d803a585639"
+   ],
+   [
+    "petunia_40_jpg.rf.f64ba71137700cdd43413791c61cf4a9",
+    "wallflower_87_jpg.rf.4c2491321307bad2746fca7aa4ff6174",
+    "mexican_petunia_36_jpg.rf.b3dfd46956a40f4d9ae66d53c19dbf49",
+    "Minariajaebi029_jpg.rf.c1c3a0edf164a065d02bd21584929a71",
+    "rose_32_jpg.rf.552772b34132d7f1525f089b1342ddb5",
+    "petunia_142_jpg.rf.44939fd46f90a4be3b69057e60c7979d",
+    "prince_of_wales_feathers_29_jpg.rf.322e32cf448e141f70819a96481edcf2",
+    "pink-yellow_dahlia_65_jpg.rf.d4afea97a0e36bb6fd12f66cfe08a4c1",
+    "thorn_apple_39_jpg.rf.21d3405abc5a26ac31dc221d3d1a4085",
+    "clematis_54_jpg.rf.86e17843cad4d88e2514ae9e9014f9fd"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.287,
+     0.137
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.45,
+     0.079
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.558,
+     0.085
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.372,
+     0.066
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.477,
+     0.17
+    ]
+   }
+  }
+ },
+ "50_1": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "water_lily_25_jpg.rf.794c1242d1130c72a295a427bece74f9",
+    "ruby-lipped_cattleya_16_jpg.rf.0222eb6b82ad91037f8ba6c284f924de",
+    "water_lily_68_jpg.rf.668639a1784232380a8634b37ff84635",
+    "wild_pansy_59_jpg.rf.6f9a95431783015dfb380565de514632",
+    "bishop_of_llandaff_95_jpg.rf.d74f247613e331ed021b5a6287c35721",
+    "pelargonium_22_jpg.rf.4cce110afb0ba4bf6fe065862d35f010",
+    "water_lily_165_jpg.rf.2e20749136093608f084628d74eb15a1",
+    "anthurium_40_jpg.rf.2e546cdcd3df1cc795b2e22e30b1b723",
+    "columbine_1_jpg.rf.7e7f110b9bc4835a6415c031bdb13863",
+    "Marigold041_jpg.rf.21f988a7338fe35a4d739982b7f58a4a"
+   ],
+   [
+    "japanese_anemone_12_jpg.rf.b5762d486ebaae91cddd29b726bf4cb7",
+    "Suyeompaeraengi023_jpg.rf.370fac5b19242cdabb3503e1e91d48a3",
+    "black-eyed_susan_2_jpg.rf.a494de2820941980828aae7a3f7b3de5",
+    "Dalnancho003_jpg.rf.8f87159c9916b82a7ce9ace994ad3bcf",
+    "mexican_petunia_39_jpg.rf.bf203c4bb6ec079da8109043aca30208",
+    "pink-yellow_dahlia_71_jpg.rf.a6d98962743c11fa8c518ac9c8ddb3c5",
+    "frangipani_5_jpg.rf.77b524f230f51952d2a24c59140d014d",
+    "corn_poppy_25_jpg.rf.585a6d6b52ce896ef0a33bb7c30c73b7",
+    "camellia_81_jpg.rf.af07600507ef4d625d45ae9e2530de2b",
+    "Geuknakjo035_jpg.rf.371d625c31c34a6c9831e324bd937275"
+   ],
+   [
+    "primula_18_jpg.rf.f985a8a3f2be8d02c5e662c6e4b4b91b",
+    "wallflower_174_jpg.rf.0144ad8582519df108f5f5b9fbe8afe5",
+    "sunflower_57_jpg.rf.be7c1dfb309187b882c76ff7c819fbdf",
+    "bougainvillea_21_jpg.rf.44998b8d57191437ce876377faa70a4c",
+    "pink_primrose_11_jpg.rf.8ee937181ae2b3d3a81782239d4f64c2",
+    "rose_9_jpg.rf.1d69691e748864131bd37145f71892f9",
+    "rose_112_jpg.rf.8912887e8d3f92923ec2e13c68e630e6",
+    "Alstroemeria055_jpg.rf.38a9cadb129c7aaa771f8aae6a868b25",
+    "watercress_105_jpg.rf.df3322de04bf50dbba6bea3e49cb11e6",
+    "hippeastrum_50_jpg.rf.6e3adedea184ad74096ed570955ce1a1"
+   ],
+   [
+    "toad_lily_9_jpg.rf.af0f201af23dcd2518689942f08b3b7e",
+    "columbine_15_jpg.rf.49c22355a606e1ea8d41551096d4cc83",
+    "mexican_petunia_77_jpg.rf.cb5e37d467c49f42f821aecb2d56b96d",
+    "wallflower_140_jpg.rf.61f4463c7c4b31c7da6b929e52c6fa36",
+    "Artichoke012_jpg.rf.25e0dbbcc3e89c84eba9d41c43022ae3",
+    "japanese_anemone_27_jpg.rf.7ea4eef00fd3731eb199e8b280fece7d",
+    "black-eyed_susan_10_jpg.rf.d94c6d93b59afe430949f05fbd711b35",
+    "Sweetpea048_jpg.rf.eb1778c37f69eb6ca86f1f093147a8f4",
+    "Marigold031_jpg.rf.413f71c182ea9eceaddd2a0be8353ed8",
+    "geranium_87_jpg.rf.ff7c6dc2832a96415f93fd9daa29c7a5"
+   ],
+   [
+    "tree_mallow_25_jpg.rf.07cdb3f057be561f685491c32d26bb28",
+    "blanket_flower_25_jpg.rf.6fdf33d6793d9457843928d8d996bbe3",
+    "Echinacea042_jpg.rf.3f008f9e543845fe117aa48f25766026",
+    "Lentenrose032_jpg.rf.11dca6cf57d9cb42937a4c043cc87f6f",
+    "passion_flower_24_jpg.rf.915eecde2bb889784e8b899ead3fe4bc",
+    "sword_lily_53_jpg.rf.6219f1fdea38af395f0ff2677e0cbeb1",
+    "bougainvillea_16_jpg.rf.26d3c19144c371152df042491f78e489",
+    "Geumjanhwa020_jpg.rf.f46d583b7afdfaada0cbfdc61ae40e9a",
+    "geranium_46_jpg.rf.b137a581109a6f47205811d0ef7f9d44",
+    "passion_flower_95_jpg.rf.43f8e31600965f8984957f314a137c71"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.453,
+     0.162
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.485,
+     0.101
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.603,
+     0.107
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.342,
+     0.096
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.365,
+     0.071
+    ]
+   }
+  }
+ },
+ "50_2": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "lotus_108_jpg.rf.7910167821a3fc56df5cf949b033886a",
+    "ruby-lipped_cattleya_16_jpg.rf.0222eb6b82ad91037f8ba6c284f924de",
+    "prince_of_wales_feathers_29_jpg.rf.322e32cf448e141f70819a96481edcf2",
+    "NorangGgotchangpo038_jpg.rf.1b254bc962eb121f97088a71f5829f6a",
+    "rose_126_jpg.rf.55f392cc1407ed17abd75eab851befbc",
+    "petunia_158_jpg.rf.762e52010e69119fefbb41fd36c873d7",
+    "californian_poppy_20_jpg.rf.b1d4f9fa58309e4e7abeb40725c77784",
+    "tree_poppy_10_jpg.rf.d916cdbd130bcd3340a24b879291e091",
+    "primula_18_jpg.rf.f985a8a3f2be8d02c5e662c6e4b4b91b",
+    "silverbush_46_jpg.rf.78ddf7ffde588f5410d04b89df51e298"
+   ],
+   [
+    "barbeton_daisy_99_jpg.rf.7f181fda09d6aa12379a30c7ed3ad513",
+    "Geumeocho065_jpg.rf.3c4beb8c1e85dabc1ef39d8a511a879d",
+    "Acaulis014_jpg.rf.b3b4df2c7f69a5fe1805f7ddcb39f11b",
+    "NorangGgotchangpo032_jpg.rf.29da19d99fba835f74d02df2bb1ceb62",
+    "bougainvillea_24_jpg.rf.ebcfdcc80e5a2181c058c4c8c855d7da",
+    "wallflower_12_jpg.rf.137ff25bd15aa9173ac91b62ce8ccd8b",
+    "Alstroemeria055_jpg.rf.38a9cadb129c7aaa771f8aae6a868b25",
+    "Pulhyupjukdo033_jpg.rf.3e410fd47361cda6803a5d373324f691",
+    "pink-yellow_dahlia_7_jpg.rf.4c293b8ecb15ecd3ac4b5f3ac8374de0",
+    "pink-yellow_dahlia_66_jpg.rf.6c63a4dd910b34cc042ada6e686ee81d"
+   ],
+   [
+    "water_lily_25_jpg.rf.794c1242d1130c72a295a427bece74f9",
+    "anthurium_77_jpg.rf.7fa0e8641d3a72e118ed2debe3edbb83",
+    "water_lily_56_jpg.rf.a692e5cb4b85d124258bd0b2983fcb11",
+    "rose_30_jpg.rf.b57e02a573b88b953afd8191c67a24c2",
+    "sword_lily_61_jpg.rf.69c713e201fc14743146aaed0c03f400",
+    "Cosmos011_jpg.rf.e0a118bba883f27b580e410b9429aac9",
+    "cyclamen_103_jpg.rf.4d160786318d99f81081e361a9c667ae",
+    "clematis_54_jpg.rf.86e17843cad4d88e2514ae9e9014f9fd",
+    "anthurium_27_jpg.rf.264e12af784b2450564e4df5c64d0b3e",
+    "Geuknakjo025_jpg.rf.8efdd1835b1bedd5c3b69a935a27343a"
+   ],
+   [
+    "Fritillaria027_jpg.rf.980479120c1c5671c39ce89fad3717a6",
+    "wallflower_1_jpg.rf.62d921569d9a62fc703c6d2594fe8c10",
+    "foxglove_101_jpg.rf.fe5848ddb4b72a13573b95414ef38e1e",
+    "thorn_apple_54_jpg.rf.088a5c6373e3a1495f659bd1a408e8ca",
+    "Geummaehwa016_jpg.rf.7daf23d4e0c8b29905451ccb10c68cc0",
+    "azalea_1_jpg.rf.e47fe6f484e681c35edfae803e2f01d0",
+    "water_lily_42_jpg.rf.34226cd1c06bf2d336857bb054b5fdd0",
+    "bishop_of_llandaff_89_jpg.rf.0d5e1148a6d85910e414bd7463c44941",
+    "Suyeompaeraengi023_jpg.rf.370fac5b19242cdabb3503e1e91d48a3",
+    "hippeastrum_50_jpg.rf.6e3adedea184ad74096ed570955ce1a1"
+   ],
+   [
+    "Nigella008_jpg.rf.4d83da3bf4070bc6e619cc2ca08127c3",
+    "water_lily_92_jpg.rf.3e8086739028d78f30a61586931db8b8",
+    "red_ginger_14_jpg.rf.f8a067e537a701fd8797aa1fe205dd02",
+    "wallflower_140_jpg.rf.61f4463c7c4b31c7da6b929e52c6fa36",
+    "Chamnahree025_jpg.rf.bc3b12389e6aeae1483971102baac2bb",
+    "Lentenrose021_jpg.rf.ee7f67630a4251782135bcffa6561ae5",
+    "red_ginger_1_jpg.rf.094872627f2db502aea6dc1d50ccc05f",
+    "ruby-lipped_cattleya_27_jpg.rf.4f78aab45e78fa60b38b147343bad73e",
+    "mallow_48_jpg.rf.f20a6b365300a453f43c1c9a2d739ba6",
+    "morning_glory_10_jpg.rf.3aa5ee70cf83f33d497a0b0757c6488a"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.508,
+     0.224
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.612,
+     0.143
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.282,
+     0.202
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.648,
+     0.15
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.359,
+     0.144
+    ]
+   }
+  }
+ },
+ "50_3": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "mallow_48_jpg.rf.f20a6b365300a453f43c1c9a2d739ba6",
+    "sunflower_50_jpg.rf.4ae6ef916fcb1563fddfb39fa810633a",
+    "water_lily_58_jpg.rf.4b0410df8f16c5fe80411af47f153e8a",
+    "columbine_2_jpg.rf.128b0e7aa58c9c7a38865b075b606de1",
+    "mallow_32_jpg.rf.cea8f28b16d4900b29303cfe11e0ce02",
+    "water_lily_92_jpg.rf.3e8086739028d78f30a61586931db8b8",
+    "Suyeompaeraengi023_jpg.rf.370fac5b19242cdabb3503e1e91d48a3",
+    "sword_lily_61_jpg.rf.69c713e201fc14743146aaed0c03f400",
+    "californian_poppy_71_jpg.rf.5b33c12a6afb1075b89275d469825870",
+    "ruby-lipped_cattleya_27_jpg.rf.4f78aab45e78fa60b38b147343bad73e"
+   ],
+   [
+    "water_lily_25_jpg.rf.794c1242d1130c72a295a427bece74f9",
+    "anthurium_14_jpg.rf.a4c9a4f4ef92ef173d15d111f0270142",
+    "Acaulis001_jpg.rf.acaa581b6ae1767aa771c76ca57703fe",
+    "Dalnancho014_jpg.rf.b44e35bf136d490b230aca47f34c01b3",
+    "cyclamen_34_jpg.rf.2c7a17d0404c5ccdf8a135b70b85c253",
+    "canterbury_bells_37_jpg.rf.6cab090256baefc5cf495002ec54c728",
+    "mallow_44_jpg.rf.52d0d4c671bb1db9ff5c201b03da60b1",
+    "black-eyed_susan_10_jpg.rf.d94c6d93b59afe430949f05fbd711b35",
+    "globe_thistle_36_jpg.rf.c6f949436765c62cb0aa011b12b1c809",
+    "Marigold041_jpg.rf.21f988a7338fe35a4d739982b7f58a4a"
+   ],
+   [
+    "bearded_iris_11_jpg.rf.e9866f0febef844ad0ef47c922ae9d78",
+    "rose_112_jpg.rf.8912887e8d3f92923ec2e13c68e630e6",
+    "petunia_40_jpg.rf.f64ba71137700cdd43413791c61cf4a9",
+    "Calla002_jpg.rf.38d53ef1816fdebaa0738f7b24d791b9",
+    "Geumjanhwa020_jpg.rf.f46d583b7afdfaada0cbfdc61ae40e9a",
+    "tree_poppy_10_jpg.rf.d916cdbd130bcd3340a24b879291e091",
+    "water_lily_57_jpg.rf.696209fe4500f368ab1651b223cd0221",
+    "osteospermum_7_jpg.rf.b54783bb43e42a712a8efa3d27a2c4e6",
+    "pink_primrose024_jpg.rf.088a5b9ecde971860e67549884ab5bb6",
+    "frangipani_113_jpg.rf.0cbffce64df411d18b2b09478448eeb4"
+   ],
+   [
+    "geranium_46_jpg.rf.b137a581109a6f47205811d0ef7f9d44",
+    "Marigold031_jpg.rf.413f71c182ea9eceaddd2a0be8353ed8",
+    "tree_poppy_31_jpg.rf.3ea3cd37565491b3a4c0fe6f65abb807",
+    "foxglove_115_jpg.rf.3eb9bee444a09c5063b5cf6ba06a837f",
+    "primula_18_jpg.rf.f985a8a3f2be8d02c5e662c6e4b4b91b",
+    "mexican_petunia_77_jpg.rf.cb5e37d467c49f42f821aecb2d56b96d",
+    "bearded_iris_3_jpg.rf.8632c402b56274a69fe274b0d9f2ee25",
+    "hippeastrum_53_jpg.rf.3482bd756cba3f3fc1cffd7e387f0755",
+    "monkshood_42_jpg.rf.2925d30e742af1ddaea3e73953e807fd",
+    "azalea_1_jpg.rf.e47fe6f484e681c35edfae803e2f01d0"
+   ],
+   [
+    "cyclamen_103_jpg.rf.4d160786318d99f81081e361a9c667ae",
+    "anthurium_57_jpg.rf.63a3fcd35adadc51d1702838e2ab2c2f",
+    "hippeastrum_50_jpg.rf.6e3adedea184ad74096ed570955ce1a1",
+    "cape_flower_89_jpg.rf.e6ec0ac176d4038ccd293d1b9835a540",
+    "watercress_105_jpg.rf.df3322de04bf50dbba6bea3e49cb11e6",
+    "Cosmos014_jpg.rf.6c208bee3fc9f1681e3e9e15a4cbd45e",
+    "passion_flower_24_jpg.rf.915eecde2bb889784e8b899ead3fe4bc",
+    "Suseonhwa014_jpg.rf.85f2b2dae8b56a306107bbaba8c6dc8b",
+    "pincushion_flower_52_jpg.rf.cc7d8f4f3146284b9fcbe1d76406b241",
+    "bearded_iris_2_jpg.rf.3c4a83f2ade851c8921dd5bb2fb925e6"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.272,
+     0.087
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.379,
+     0.111
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.368,
+     0.1
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.304,
+     0.132
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.337,
+     0.114
+    ]
+   }
+  }
+ },
+ "50_4": {
+  "agree_variant": "S_flower_0.7",
+  "folds": [
+   [
+    "mexican_petunia_39_jpg.rf.bf203c4bb6ec079da8109043aca30208",
+    "mexican_petunia_36_jpg.rf.b3dfd46956a40f4d9ae66d53c19dbf49",
+    "Pulhyupjukdo033_jpg.rf.3e410fd47361cda6803a5d373324f691",
+    "morning_glory_2_jpg.rf.6942d719c6622d0fc19b95c8ef76f599",
+    "cyclamen_121_jpg.rf.1018027e9174dd655cce0bac123a20a5",
+    "cyclamen_45_jpg.rf.1b4134a0b7318bb9d9cc029dd834b05b",
+    "foxglove_101_jpg.rf.fe5848ddb4b72a13573b95414ef38e1e",
+    "Suyeompaeraengi023_jpg.rf.370fac5b19242cdabb3503e1e91d48a3",
+    "camellia_75_jpg.rf.f8f451b65399e3e306519511a449052b",
+    "wallflower_1_jpg.rf.62d921569d9a62fc703c6d2594fe8c10"
+   ],
+   [
+    "passion_flower_68_jpg.rf.03ad6f1641eb1050a602991011da4e40",
+    "anthurium_40_jpg.rf.2e546cdcd3df1cc795b2e22e30b1b723",
+    "pink_primrose_14_jpg.rf.bb03da71ae76b46b06a39c7e50172dea",
+    "passion_flower_121_jpg.rf.1917225c7322eeac6a25d74fb9c01875",
+    "wallflower_174_jpg.rf.0144ad8582519df108f5f5b9fbe8afe5",
+    "Suseonhwa014_jpg.rf.85f2b2dae8b56a306107bbaba8c6dc8b",
+    "petunia_40_jpg.rf.f64ba71137700cdd43413791c61cf4a9",
+    "foxglove_115_jpg.rf.3eb9bee444a09c5063b5cf6ba06a837f",
+    "cape_flower_8_jpg.rf.f624641a9961008d14b4f9b593c4a72a",
+    "camellia_51_jpg.rf.74ac8964c8c391038da703e02546d47d"
+   ],
+   [
+    "NorangGgotchangpo038_jpg.rf.1b254bc962eb121f97088a71f5829f6a",
+    "pincushion_flower_9_jpg.rf.25d0c83614eee06fc5018ed697cda5fe",
+    "Nigella037_jpg.rf.2c3a198d622d080b134b3e193972053b",
+    "Cosmos018_jpg.rf.48aefbe781ebfa2bd372048ab22b293b",
+    "water_lily_25_jpg.rf.794c1242d1130c72a295a427bece74f9",
+    "canterbury_bells_4_jpg.rf.1be41f5881277a40421d8f8e7e250284",
+    "frangipani_110_jpg.rf.05e81c6e72a0999991e34acfeb3b904f",
+    "wallflower_12_jpg.rf.137ff25bd15aa9173ac91b62ce8ccd8b",
+    "Geuknakjo039_jpg.rf.d5a784c60ea7c7a19b1790e658337492",
+    "pink-yellow_dahlia_65_jpg.rf.d4afea97a0e36bb6fd12f66cfe08a4c1"
+   ],
+   [
+    "Lentenrose054_jpg.rf.42b331c7686beb247a1552e8f96f3906",
+    "alpine_sea_holly_15_jpg.rf.6cee0e621be21e67318e418b71605795",
+    "Geumjanhwa058_jpg.rf.c7bca36fcf798b1a7226402e244a27e9",
+    "Carnation042_jpg.rf.a90f72cd10a31f00b1b3f1bee708f7e3",
+    "blanket_flower_25_jpg.rf.6fdf33d6793d9457843928d8d996bbe3",
+    "bougainvillea_24_jpg.rf.ebcfdcc80e5a2181c058c4c8c855d7da",
+    "anthurium_14_jpg.rf.a4c9a4f4ef92ef173d15d111f0270142",
+    "rose_30_jpg.rf.b57e02a573b88b953afd8191c67a24c2",
+    "petunia_59_jpg.rf.dbf4798098320dbffcae4e565fcd17cc",
+    "watercress_40_jpg.rf.97624bf58b09f351f41c4afe69e9771c"
+   ],
+   [
+    "passion_flower_24_jpg.rf.915eecde2bb889784e8b899ead3fe4bc",
+    "water_lily_58_jpg.rf.4b0410df8f16c5fe80411af47f153e8a",
+    "bearded_iris_51_jpg.rf.fed2123cf58d1261fb91be8394ee7942",
+    "Dalnancho014_jpg.rf.b44e35bf136d490b230aca47f34c01b3",
+    "bearded_iris_2_jpg.rf.3c4a83f2ade851c8921dd5bb2fb925e6",
+    "wallflower_124_jpg.rf.0e6785475d0c900f1e53590cfe1a93f6",
+    "wild_pansy_18_jpg.rf.65ac7d4aa6dd1102f02b68c7fc8e7856",
+    "wallflower_87_jpg.rf.4c2491321307bad2746fca7aa4ff6174",
+    "petunia_117_jpg.rf.5e37f566ec68a03c67826503e84dfe6d",
+    "toad_lily_1_jpg.rf.66bf157dcf90a633f828488ec5a90d78"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "flower",
+    "loss": [
+     0.584,
+     0.394
+    ]
+   },
+   "1": {
+    "prompt": "flower",
+    "loss": [
+     0.513,
+     0.19
+    ]
+   },
+   "2": {
+    "prompt": "flower",
+    "loss": [
+     0.341,
+     0.173
+    ]
+   },
+   "3": {
+    "prompt": "flower",
+    "loss": [
+     0.48,
+     0.271
+    ]
+   },
+   "4": {
+    "prompt": "flower",
+    "loss": [
+     0.504,
+     0.135
+    ]
+   }
+  }
+ }
+}

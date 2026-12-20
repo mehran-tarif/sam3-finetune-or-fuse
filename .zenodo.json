@@ -1,0 +1,36 @@
+{
+  "title": "Few-shot plant segmentation: fine-tuning SAM3 versus training-free fusion (code)",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tarif, Mehran",
+      "affiliation": "Department of Computer Science, University of Verona, Italy",
+      "orcid": "0009-0003-0951-1800"
+    },
+    {
+      "name": "Moradi, Fatemeh",
+      "affiliation": "Department of Computer Science, University of Verona, Italy",
+      "orcid": "0009-0001-6077-7503"
+    },
+    {
+      "name": "Militello, Marcello",
+      "affiliation": "Istituto Regionale per la Floricoltura (IRF), Sanremo, Italy",
+      "orcid": "0000-0001-5156-6643"
+    },
+    {
+      "name": "Quaglia, Davide",
+      "affiliation": "Department of Computer Science, University of Verona, Italy",
+      "orcid": "0000-0002-0775-939X"
+    }
+  ],
+  "keywords": [
+    "plant segmentation",
+    "few-shot learning",
+    "SAM3",
+    "fine-tuning",
+    "precision agriculture",
+    "aerial imagery"
+  ],
+  "description": "Code for the experiments of the paper (final title and DOI added at release). Datasets are not included; see DATA.md. The IRF ranunculus dataset is a separate Zenodo record."
+}

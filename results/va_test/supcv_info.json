@@ -1,0 +1,1467 @@
+{
+ "5_0": {
+  "agree_variant": "I_vegetation+leaf_0.2",
+  "folds": [
+   [
+    "vegann_02408"
+   ],
+   [
+    "vegann_03697"
+   ],
+   [
+    "vegann_01558"
+   ],
+   [
+    "vegann_01505"
+   ],
+   [
+    "vegann_01291"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     0.876,
+     0.365
+    ]
+   },
+   "1": {
+    "prompt": "vegetation",
+    "loss": [
+     1.027,
+     0.363
+    ]
+   },
+   "2": {
+    "prompt": "vegetation",
+    "loss": [
+     0.699,
+     0.278
+    ]
+   },
+   "3": {
+    "prompt": "vegetation",
+    "loss": [
+     1.01,
+     0.369
+    ]
+   },
+   "4": {
+    "prompt": "vegetation",
+    "loss": [
+     1.085,
+     0.37
+    ]
+   }
+  }
+ },
+ "5_1": {
+  "agree_variant": "I_vegetation+leaf_0.2",
+  "folds": [
+   [
+    "vegann_03447"
+   ],
+   [
+    "vegann_03387"
+   ],
+   [
+    "vegann_03116"
+   ],
+   [
+    "vegann_01577"
+   ],
+   [
+    "vegann_01390"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "crop",
+    "loss": [
+     0.656,
+     0.206
+    ]
+   },
+   "1": {
+    "prompt": "plant",
+    "loss": [
+     0.624,
+     0.171
+    ]
+   },
+   "2": {
+    "prompt": "plant",
+    "loss": [
+     0.583,
+     0.157
+    ]
+   },
+   "3": {
+    "prompt": "vegetation",
+    "loss": [
+     0.599,
+     0.211
+    ]
+   },
+   "4": {
+    "prompt": "plant",
+    "loss": [
+     0.664,
+     0.214
+    ]
+   }
+  }
+ },
+ "5_2": {
+  "agree_variant": "I_plant+leaf_0.2",
+  "folds": [
+   [
+    "vegann_03622"
+   ],
+   [
+    "vegann_03392"
+   ],
+   [
+    "vegann_00394"
+   ],
+   [
+    "vegann_01361"
+   ],
+   [
+    "vegann_00465"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.231,
+     0.51
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.309,
+     0.294
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.064,
+     0.285
+    ]
+   },
+   "3": {
+    "prompt": "plant",
+    "loss": [
+     0.954,
+     0.264
+    ]
+   },
+   "4": {
+    "prompt": "crop",
+    "loss": [
+     1.124,
+     0.363
+    ]
+   }
+  }
+ },
+ "5_3": {
+  "agree_variant": "I_vegetation+leaf_0.2",
+  "folds": [
+   [
+    "vegann_01377"
+   ],
+   [
+    "vegann_01022"
+   ],
+   [
+    "vegann_03450"
+   ],
+   [
+    "vegann_03628"
+   ],
+   [
+    "vegann_01560"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "crop",
+    "loss": [
+     0.813,
+     0.305
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.179,
+     0.317
+    ]
+   },
+   "2": {
+    "prompt": "crop",
+    "loss": [
+     0.725,
+     0.279
+    ]
+   },
+   "3": {
+    "prompt": "crop",
+    "loss": [
+     1.167,
+     0.346
+    ]
+   },
+   "4": {
+    "prompt": "crop",
+    "loss": [
+     0.741,
+     0.269
+    ]
+   }
+  }
+ },
+ "5_4": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_01480"
+   ],
+   [
+    "vegann_03167"
+   ],
+   [
+    "vegann_03334"
+   ],
+   [
+    "vegann_01369"
+   ],
+   [
+    "vegann_01481"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plant",
+    "loss": [
+     1.597,
+     0.647
+    ]
+   },
+   "1": {
+    "prompt": "plant",
+    "loss": [
+     1.093,
+     0.325
+    ]
+   },
+   "2": {
+    "prompt": "crop",
+    "loss": [
+     1.066,
+     0.328
+    ]
+   },
+   "3": {
+    "prompt": "plant",
+    "loss": [
+     1.305,
+     0.471
+    ]
+   },
+   "4": {
+    "prompt": "green plant",
+    "loss": [
+     1.393,
+     0.578
+    ]
+   }
+  }
+ },
+ "10_0": {
+  "agree_variant": "S_green plant_0.7",
+  "folds": [
+   [
+    "vegann_03632",
+    "vegann_03403"
+   ],
+   [
+    "vegann_00440",
+    "vegann_00465"
+   ],
+   [
+    "vegann_03423",
+    "vegann_03154"
+   ],
+   [
+    "vegann_01401",
+    "vegann_00877"
+   ],
+   [
+    "vegann_03623",
+    "vegann_03429"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     1.495,
+     0.409
+    ]
+   },
+   "1": {
+    "prompt": "vegetation",
+    "loss": [
+     1.069,
+     0.246
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.035,
+     0.3
+    ]
+   },
+   "3": {
+    "prompt": "vegetation",
+    "loss": [
+     1.131,
+     0.359
+    ]
+   },
+   "4": {
+    "prompt": "plants",
+    "loss": [
+     1.401,
+     0.344
+    ]
+   }
+  }
+ },
+ "10_1": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_00746",
+    "vegann_03053"
+   ],
+   [
+    "vegann_01364",
+    "vegann_01503"
+   ],
+   [
+    "vegann_01562",
+    "vegann_03395"
+   ],
+   [
+    "vegann_00877",
+    "vegann_03166"
+   ],
+   [
+    "vegann_00832",
+    "vegann_01564"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     1.001,
+     0.387
+    ]
+   },
+   "1": {
+    "prompt": "vegetation",
+    "loss": [
+     0.899,
+     0.402
+    ]
+   },
+   "2": {
+    "prompt": "vegetation",
+    "loss": [
+     0.821,
+     0.359
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     0.896,
+     0.258
+    ]
+   },
+   "4": {
+    "prompt": "vegetation",
+    "loss": [
+     0.875,
+     0.31
+    ]
+   }
+  }
+ },
+ "10_2": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_00874",
+    "vegann_03170"
+   ],
+   [
+    "vegann_01472",
+    "vegann_01280"
+   ],
+   [
+    "vegann_02649",
+    "vegann_03427"
+   ],
+   [
+    "vegann_01547",
+    "vegann_00458"
+   ],
+   [
+    "vegann_01365",
+    "vegann_00429"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "crop",
+    "loss": [
+     0.801,
+     0.35
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.098,
+     0.464
+    ]
+   },
+   "2": {
+    "prompt": "crop",
+    "loss": [
+     0.763,
+     0.207
+    ]
+   },
+   "3": {
+    "prompt": "crop",
+    "loss": [
+     0.905,
+     0.44
+    ]
+   },
+   "4": {
+    "prompt": "crop",
+    "loss": [
+     1.07,
+     0.463
+    ]
+   }
+  }
+ },
+ "10_3": {
+  "agree_variant": "I_plant+leaf_0.2",
+  "folds": [
+   [
+    "vegann_01205",
+    "vegann_01164"
+   ],
+   [
+    "vegann_02483",
+    "vegann_01363"
+   ],
+   [
+    "vegann_01564",
+    "vegann_01402"
+   ],
+   [
+    "vegann_01558",
+    "vegann_00394"
+   ],
+   [
+    "vegann_02362",
+    "vegann_00992"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     1.157,
+     0.46
+    ]
+   },
+   "1": {
+    "prompt": "crop",
+    "loss": [
+     0.938,
+     0.385
+    ]
+   },
+   "2": {
+    "prompt": "vegetation",
+    "loss": [
+     1.105,
+     0.417
+    ]
+   },
+   "3": {
+    "prompt": "crop",
+    "loss": [
+     1.103,
+     0.333
+    ]
+   },
+   "4": {
+    "prompt": "crop",
+    "loss": [
+     1.096,
+     0.382
+    ]
+   }
+  }
+ },
+ "10_4": {
+  "agree_variant": "I_green plant_0.2",
+  "folds": [
+   [
+    "vegann_00836",
+    "vegann_03430"
+   ],
+   [
+    "vegann_03425",
+    "vegann_03335"
+   ],
+   [
+    "vegann_03748",
+    "vegann_02794"
+   ],
+   [
+    "vegann_03392",
+    "vegann_01377"
+   ],
+   [
+    "vegann_02532",
+    "vegann_03438"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     1.518,
+     0.459
+    ]
+   },
+   "1": {
+    "prompt": "vegetation",
+    "loss": [
+     1.676,
+     0.503
+    ]
+   },
+   "2": {
+    "prompt": "plant",
+    "loss": [
+     1.385,
+     0.399
+    ]
+   },
+   "3": {
+    "prompt": "vegetation",
+    "loss": [
+     1.582,
+     0.416
+    ]
+   },
+   "4": {
+    "prompt": "plants",
+    "loss": [
+     1.251,
+     0.393
+    ]
+   }
+  }
+ },
+ "20_0": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_03150",
+    "vegann_01291",
+    "vegann_01632",
+    "vegann_01504"
+   ],
+   [
+    "vegann_03382",
+    "vegann_01307",
+    "vegann_03623",
+    "vegann_02483"
+   ],
+   [
+    "vegann_03409",
+    "vegann_00405",
+    "vegann_02408",
+    "vegann_03391"
+   ],
+   [
+    "vegann_01385",
+    "vegann_03654",
+    "vegann_03438",
+    "vegann_00875"
+   ],
+   [
+    "vegann_01519",
+    "vegann_01506",
+    "vegann_00992",
+    "vegann_01548"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     1.213,
+     0.451
+    ]
+   },
+   "1": {
+    "prompt": "vegetation",
+    "loss": [
+     1.512,
+     0.387
+    ]
+   },
+   "2": {
+    "prompt": "vegetation",
+    "loss": [
+     1.41,
+     0.25
+    ]
+   },
+   "3": {
+    "prompt": "vegetation",
+    "loss": [
+     1.079,
+     0.448
+    ]
+   },
+   "4": {
+    "prompt": "vegetation",
+    "loss": [
+     1.261,
+     0.315
+    ]
+   }
+  }
+ },
+ "20_1": {
+  "agree_variant": "S_plant_0.5",
+  "folds": [
+   [
+    "vegann_01505",
+    "vegann_03018",
+    "vegann_01475",
+    "vegann_03431"
+   ],
+   [
+    "vegann_01363",
+    "vegann_03150",
+    "vegann_01504",
+    "vegann_01474"
+   ],
+   [
+    "vegann_01484",
+    "vegann_01377",
+    "vegann_03154",
+    "vegann_02620"
+   ],
+   [
+    "vegann_03405",
+    "vegann_01632",
+    "vegann_03113",
+    "vegann_03441"
+   ],
+   [
+    "vegann_01546",
+    "vegann_00832",
+    "vegann_02483",
+    "vegann_01577"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.357,
+     0.565
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.364,
+     0.636
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.462,
+     0.778
+    ]
+   },
+   "3": {
+    "prompt": "vegetation",
+    "loss": [
+     1.074,
+     0.55
+    ]
+   },
+   "4": {
+    "prompt": "vegetation",
+    "loss": [
+     1.41,
+     0.794
+    ]
+   }
+  }
+ },
+ "20_2": {
+  "agree_variant": "S_vegetation_0.7",
+  "folds": [
+   [
+    "vegann_01370",
+    "vegann_03426",
+    "vegann_01362",
+    "vegann_00992"
+   ],
+   [
+    "vegann_03167",
+    "vegann_00843",
+    "vegann_01559",
+    "vegann_02611"
+   ],
+   [
+    "vegann_03053",
+    "vegann_02331",
+    "vegann_03405",
+    "vegann_01482"
+   ],
+   [
+    "vegann_02409",
+    "vegann_01385",
+    "vegann_00405",
+    "vegann_01471"
+   ],
+   [
+    "vegann_02454",
+    "vegann_02608",
+    "vegann_02405",
+    "vegann_01165"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.506,
+     0.574
+    ]
+   },
+   "1": {
+    "prompt": "vegetation",
+    "loss": [
+     1.394,
+     0.491
+    ]
+   },
+   "2": {
+    "prompt": "vegetation",
+    "loss": [
+     1.507,
+     0.532
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     1.319,
+     0.637
+    ]
+   },
+   "4": {
+    "prompt": "vegetation",
+    "loss": [
+     1.252,
+     0.467
+    ]
+   }
+  }
+ },
+ "20_3": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_00874",
+    "vegann_03154",
+    "vegann_01022",
+    "vegann_03451"
+   ],
+   [
+    "vegann_03414",
+    "vegann_00745",
+    "vegann_01401",
+    "vegann_03432"
+   ],
+   [
+    "vegann_03023",
+    "vegann_01520",
+    "vegann_01481",
+    "vegann_00876"
+   ],
+   [
+    "vegann_00431",
+    "vegann_03450",
+    "vegann_00513",
+    "vegann_00833"
+   ],
+   [
+    "vegann_01558",
+    "vegann_03440",
+    "vegann_03419",
+    "vegann_01279"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     1.575,
+     0.55
+    ]
+   },
+   "1": {
+    "prompt": "vegetation",
+    "loss": [
+     1.34,
+     0.507
+    ]
+   },
+   "2": {
+    "prompt": "vegetation",
+    "loss": [
+     1.282,
+     0.487
+    ]
+   },
+   "3": {
+    "prompt": "vegetation",
+    "loss": [
+     1.243,
+     0.502
+    ]
+   },
+   "4": {
+    "prompt": "vegetation",
+    "loss": [
+     1.037,
+     0.394
+    ]
+   }
+  }
+ },
+ "20_4": {
+  "agree_variant": "S_plant_0.7",
+  "folds": [
+   [
+    "vegann_00606",
+    "vegann_00845",
+    "vegann_03738",
+    "vegann_01165"
+   ],
+   [
+    "vegann_03109",
+    "vegann_01559",
+    "vegann_01362",
+    "vegann_03382"
+   ],
+   [
+    "vegann_03427",
+    "vegann_03395",
+    "vegann_01471",
+    "vegann_03405"
+   ],
+   [
+    "vegann_01199",
+    "vegann_01293",
+    "vegann_00836",
+    "vegann_01632"
+   ],
+   [
+    "vegann_01361",
+    "vegann_00440",
+    "vegann_02641",
+    "vegann_00974"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.313,
+     0.577
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.251,
+     0.542
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.493,
+     0.572
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     1.493,
+     0.618
+    ]
+   },
+   "4": {
+    "prompt": "plants",
+    "loss": [
+     1.328,
+     0.456
+    ]
+   }
+  }
+ },
+ "50_0": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_03448",
+    "vegann_01504",
+    "vegann_02454",
+    "vegann_00975",
+    "vegann_03441",
+    "vegann_02649",
+    "vegann_00429",
+    "vegann_03405",
+    "vegann_00992",
+    "vegann_03154"
+   ],
+   [
+    "vegann_03150",
+    "vegann_02678",
+    "vegann_02611",
+    "vegann_03395",
+    "vegann_03618",
+    "vegann_01360",
+    "vegann_03382",
+    "vegann_00877",
+    "vegann_00903",
+    "vegann_01562"
+   ],
+   [
+    "vegann_03334",
+    "vegann_00874",
+    "vegann_02351",
+    "vegann_03116",
+    "vegann_03632",
+    "vegann_03429",
+    "vegann_03432",
+    "vegann_01385",
+    "vegann_01191",
+    "vegann_01471"
+   ],
+   [
+    "vegann_01484",
+    "vegann_03113",
+    "vegann_02409",
+    "vegann_00843",
+    "vegann_01205",
+    "vegann_01280",
+    "vegann_00513",
+    "vegann_03333",
+    "vegann_03404",
+    "vegann_01387"
+   ],
+   [
+    "vegann_01546",
+    "vegann_03023",
+    "vegann_02408",
+    "vegann_01196",
+    "vegann_02800",
+    "vegann_01503",
+    "vegann_01403",
+    "vegann_01578",
+    "vegann_02451",
+    "vegann_03409"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "vegetation",
+    "loss": [
+     1.156,
+     0.446
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.195,
+     0.479
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.607,
+     0.442
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     1.451,
+     0.43
+    ]
+   },
+   "4": {
+    "prompt": "vegetation",
+    "loss": [
+     1.142,
+     0.361
+    ]
+   }
+  }
+ },
+ "50_1": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_03403",
+    "vegann_03387",
+    "vegann_03416",
+    "vegann_03392",
+    "vegann_03038",
+    "vegann_01365",
+    "vegann_01579",
+    "vegann_01362",
+    "vegann_01482",
+    "vegann_00992"
+   ],
+   [
+    "vegann_00465",
+    "vegann_03447",
+    "vegann_03388",
+    "vegann_03382",
+    "vegann_00844",
+    "vegann_03167",
+    "vegann_01503",
+    "vegann_03395",
+    "vegann_03113",
+    "vegann_00968"
+   ],
+   [
+    "vegann_02351",
+    "vegann_02480",
+    "vegann_02620",
+    "vegann_03654",
+    "vegann_03441",
+    "vegann_01402",
+    "vegann_03380",
+    "vegann_03381",
+    "vegann_03440",
+    "vegann_01275"
+   ],
+   [
+    "vegann_01363",
+    "vegann_01197",
+    "vegann_01480",
+    "vegann_00846",
+    "vegann_00874",
+    "vegann_00746",
+    "vegann_00429",
+    "vegann_00394",
+    "vegann_03450",
+    "vegann_00834"
+   ],
+   [
+    "vegann_02678",
+    "vegann_01196",
+    "vegann_02611",
+    "vegann_03740",
+    "vegann_03426",
+    "vegann_02331",
+    "vegann_03040",
+    "vegann_03385",
+    "vegann_00974",
+    "vegann_03632"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.342,
+     0.467
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.257,
+     0.478
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.241,
+     0.466
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     1.187,
+     0.473
+    ]
+   },
+   "4": {
+    "prompt": "plants",
+    "loss": [
+     1.115,
+     0.442
+    ]
+   }
+  }
+ },
+ "50_2": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_00967",
+    "vegann_01506",
+    "vegann_01369",
+    "vegann_02362",
+    "vegann_02480",
+    "vegann_00832",
+    "vegann_03632",
+    "vegann_01579",
+    "vegann_00877",
+    "vegann_02408"
+   ],
+   [
+    "vegann_01189",
+    "vegann_02701",
+    "vegann_01022",
+    "vegann_01561",
+    "vegann_03380",
+    "vegann_02800",
+    "vegann_03023",
+    "vegann_02641",
+    "vegann_03623",
+    "vegann_00968"
+   ],
+   [
+    "vegann_03040",
+    "vegann_03421",
+    "vegann_00844",
+    "vegann_00975",
+    "vegann_01578",
+    "vegann_01480",
+    "vegann_03170",
+    "vegann_01502",
+    "vegann_01385",
+    "vegann_03425"
+   ],
+   [
+    "vegann_00513",
+    "vegann_00745",
+    "vegann_03423",
+    "vegann_00902",
+    "vegann_01276",
+    "vegann_00440",
+    "vegann_00836",
+    "vegann_03113",
+    "vegann_03401",
+    "vegann_02351"
+   ],
+   [
+    "vegann_01278",
+    "vegann_00394",
+    "vegann_02794",
+    "vegann_02649",
+    "vegann_02483",
+    "vegann_03053",
+    "vegann_01360",
+    "vegann_00876",
+    "vegann_01023",
+    "vegann_02405"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.538,
+     0.604
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.426,
+     0.463
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.477,
+     0.509
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     1.241,
+     0.525
+    ]
+   },
+   "4": {
+    "prompt": "plants",
+    "loss": [
+     1.287,
+     0.556
+    ]
+   }
+  }
+ },
+ "50_3": {
+  "agree_variant": "S_crop_0.7",
+  "folds": [
+   [
+    "vegann_03109",
+    "vegann_01390",
+    "vegann_03168",
+    "vegann_02483",
+    "vegann_00967",
+    "vegann_03738",
+    "vegann_01279",
+    "vegann_01023",
+    "vegann_03391",
+    "vegann_02611"
+   ],
+   [
+    "vegann_00443",
+    "vegann_00834",
+    "vegann_01505",
+    "vegann_00975",
+    "vegann_03333",
+    "vegann_01369",
+    "vegann_01564",
+    "vegann_01548",
+    "vegann_03400",
+    "vegann_02641"
+   ],
+   [
+    "vegann_01293",
+    "vegann_00846",
+    "vegann_01486",
+    "vegann_01502",
+    "vegann_00968",
+    "vegann_01471",
+    "vegann_03429",
+    "vegann_03423",
+    "vegann_03425",
+    "vegann_03040"
+   ],
+   [
+    "vegann_01292",
+    "vegann_01632",
+    "vegann_03623",
+    "vegann_03388",
+    "vegann_00992",
+    "vegann_01363",
+    "vegann_03403",
+    "vegann_01563",
+    "vegann_03410",
+    "vegann_01480"
+   ],
+   [
+    "vegann_01191",
+    "vegann_03385",
+    "vegann_03438",
+    "vegann_01472",
+    "vegann_03427",
+    "vegann_03113",
+    "vegann_03432",
+    "vegann_02408",
+    "vegann_02701",
+    "vegann_03116"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.444,
+     0.536
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.447,
+     0.52
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.169,
+     0.651
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     1.446,
+     0.527
+    ]
+   },
+   "4": {
+    "prompt": "plants",
+    "loss": [
+     1.308,
+     0.421
+    ]
+   }
+  }
+ },
+ "50_4": {
+  "agree_variant": "I_vegetation_0.2",
+  "folds": [
+   [
+    "vegann_01390",
+    "vegann_01578",
+    "vegann_01563",
+    "vegann_03401",
+    "vegann_03748",
+    "vegann_01560",
+    "vegann_01291",
+    "vegann_00967",
+    "vegann_00968",
+    "vegann_03023"
+   ],
+   [
+    "vegann_03451",
+    "vegann_00992",
+    "vegann_00845",
+    "vegann_03427",
+    "vegann_01506",
+    "vegann_03431",
+    "vegann_02451",
+    "vegann_02794",
+    "vegann_02331",
+    "vegann_00975"
+   ],
+   [
+    "vegann_03450",
+    "vegann_01292",
+    "vegann_00902",
+    "vegann_03040",
+    "vegann_01369",
+    "vegann_03018",
+    "vegann_01546",
+    "vegann_01205",
+    "vegann_03154",
+    "vegann_01564"
+   ],
+   [
+    "vegann_03409",
+    "vegann_03169",
+    "vegann_03657",
+    "vegann_01503",
+    "vegann_01387",
+    "vegann_03387",
+    "vegann_03400",
+    "vegann_01191",
+    "vegann_03414",
+    "vegann_03622"
+   ],
+   [
+    "vegann_03395",
+    "vegann_01294",
+    "vegann_00877",
+    "vegann_03432",
+    "vegann_03392",
+    "vegann_00747",
+    "vegann_01577",
+    "vegann_00431",
+    "vegann_03419",
+    "vegann_01385"
+   ]
+  ],
+  "fold": {
+   "0": {
+    "prompt": "plants",
+    "loss": [
+     1.446,
+     0.535
+    ]
+   },
+   "1": {
+    "prompt": "plants",
+    "loss": [
+     1.286,
+     0.389
+    ]
+   },
+   "2": {
+    "prompt": "plants",
+    "loss": [
+     1.408,
+     0.628
+    ]
+   },
+   "3": {
+    "prompt": "plants",
+    "loss": [
+     1.392,
+     0.712
+    ]
+   },
+   "4": {
+    "prompt": "plants",
+    "loss": [
+     1.236,
+     0.492
+    ]
+   }
+  }
+ }
+}
