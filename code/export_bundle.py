@@ -4,7 +4,8 @@ usage (from code/, raw run folders in ..):  python export_bundle.py <out_dir>
 
 Only rows and columns that make_numbers.py needs are kept; files are gzip-compressed CSVs with the same column names
 as the raw run outputs, so every number can be recomputed without a GPU. Layout:
-  <out>/config.json                       tune-selected settings (TUNEVAR, FT mode, single and per-k FT picks)
+  <out>/config.json                       tune-selected settings (TUNEVAR, FT mode, single and per-k FT picks:
+                                          PICK = R3x, PICK_R3 = R3, GRIDMAX = largest lr tried)
   <out>/support_fg.json                   support foreground fraction per draw (empty-support guard)
   <out>/h5_timing.csv                     cost measurements (H5)
   <out>/<ev>/ours.csv.gz                  e2e rows: set=agree method=A (fusion) and set=tune method=B_pix (learner L alone)
@@ -13,6 +14,8 @@ as the raw run outputs, so every number can be recomputed without a GPU. Layout:
   <out>/<ev>/ft_kpick_lr<LR>_rep{0,1,2}.csv.gz   FT runs at a per-k pick with another lr
   <out>/<ev>/ub.csv.gz                    full-tune-split SegFormer reference (3 seeds)
   <out>/<ev>/supcv.csv.gz                 support cross-validation (R1)
+  <out>/<ev>/gt_fg.csv.gz                 reference foreground fraction of every eval image
+  <out>/irf_test/blocks.csv.gz            bed block and date of every IRF eval tile
   five public datasets only (secondary baselines and post-hoc analyses):
   <out>/<ev>/ours_{unet,dlv3p}.csv.gz     fusion with a U-Net / DeepLabv3+ learner (A) and the CNN alone (B_pix)
   <out>/<ev>/sam3fs.csv.gz                SAM 3 adapted without fine-tuning: ZS_sel, EX_sel, PT (tune-picked lr)
@@ -61,7 +64,11 @@ def main():
     os.makedirs(out, exist_ok=True)
     cfg = {"TUNEVAR": {e: R2.TUNEVAR[e] for e in EVS}, "MODE": {e: R2.MODE[e] for e in EVS},
            "SINGLE": {e: list(R3.SINGLE[e]) for e in EVS},
-           "PICK": {e: {str(k): list(v) for k, v in R3.PICK[e].items()} for e in EVS}}
+           "PICK": {e: {str(k): list(v) for k, v in R3.PICKX[e].items()} for e in EVS},     # R3x (primary)
+           "PICK_R3": {e: {str(k): list(v) for k, v in R3.PICK[e].items()} for e in EVS},   # R3 (reported next to it)
+           "GRIDMAX": {e: R3.GRIDMAX[e] for e in EVS}}
+    x = json.load(open(os.path.join(B, "analysis", "r3x_picks.json")))   # PICKX must equal the r3x_select.py output
+    assert all(cfg["PICK"][e][k] == v["new"] for e in x for k, v in x[e].items()), "PICKX != r3x_picks.json"
     json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
     fg = json.load(open("support_fg.json"))
     json.dump({e: fg[e] for e in EVS}, open(os.path.join(out, "support_fg.json"), "w"), indent=1)
@@ -101,11 +108,22 @@ def main():
             keep = keep0 if i == 0 else {"FT_I", "FT_S"}
             n[f"ft_run{i}"] = write(rows(f"{B}/{root}/{ev}/sam3ft_per_image.csv", lambda r: r["variant"] in keep),
                                     FT, f"{d}/ft_run{i}.csv.gz")
-        for lr in sorted({lr for lr, _ in R3.PICK[ev].values()} - {R3.SINGLE[ev][0]}):
+        for lr in sorted({lr for P in (R3.PICK, R3.PICKX) for lr, _ in P[ev].values()} - {R3.SINGLE[ev][0]}):
             for i in range(3):
                 n[f"kpick_{lr}_{i}"] = write(
                     rows(f"{B}/sam3ft_kpick/rep{i}/lr{lr}/{ev}/sam3ft_per_image.csv", lambda r: r["variant"] in {"FT_I", "FT_S"}),
                     FT, f"{d}/ft_kpick_lr{lr}_rep{i}.csv.gz")
+        # reference foreground fraction per eval image (empty-reference sensitivity analysis)
+        import common
+        def fg_rows():
+            for it in common.list_items(ev):
+                gt, void = common.load_gt(it)
+                valid = gt.size if void is None else int((~void).sum())
+                yield dict(stem=it["stem"], fg_frac=f"{gt.sum() / max(valid, 1):.6f}", fg_pixels=int(gt.sum()))
+        n["gt_fg"] = write(fg_rows(), ("stem", "fg_frac", "fg_pixels"), f"{d}/gt_fg.csv.gz")
+        if ev == "irf_test":   # bed block and capture date of every IRF eval tile (cluster resampling)
+            n["blocks"] = write(({"stem": it["stem"], "block": it["block"], "date": it["date"]} for it in common.list_items(ev)),
+                                ("stem", "block", "date"), f"{d}/blocks.csv.gz")
         n["ub"] = write(rows(f"{B}/ub/{ev}/ub_per_image.csv", lambda r: True),
                         ("seed", "stem", "variant", "steps", "iou_code"), f"{d}/ub.csv.gz")
         n["supcv"] = write(rows(f"{B}/sam3supcv/{ev}/supcv_per_image.csv", lambda r: True),

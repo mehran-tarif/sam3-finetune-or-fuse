@@ -83,9 +83,10 @@ class Data:
     def single(self, ev):
         return [self.ft(ev, f"ft_run{i}.csv.gz", f"FT_{self.cfg['SINGLE'][ev][1]}") for i in range(3)]
 
-    def ft_runs(self, ev, k):
-        """per-k pick runs (3), single-lr runs (3), changed?  (= final_ub_r1b.ft_runs / r3_report source rule)"""
-        lr, md = self.cfg["PICK"][ev][str(k)]
+    def ft_runs(self, ev, k, key="PICK"):
+        """per-k pick runs (3), single-lr runs (3), changed?  (= final_ub_r1b.ft_runs / r3_report source rule)
+        key: "PICK" = primary per-k pick (R3x in bundles from 21 Dec 2026), "PICK_R3" = the R3 pick"""
+        lr, md = self.cfg[key][ev][str(k)]
         if lr == self.cfg["SINGLE"][ev][0]:
             runs = [self.ft(ev, f"ft_run{i}.csv.gz", f"FT_{md}") for i in range(3)]
         else:
@@ -133,7 +134,7 @@ def compare(ours, runs, k, seeds, stems, rng):
 
 
 # ---------------------------------------------------------------- R3 (and R2 labels): r3_report.py main loop
-def r3(D, evs):
+def r3(D, evs, key="PICK"):
     rng = np.random.default_rng(0)
     out = {}
     for ev in evs:
@@ -143,8 +144,8 @@ def r3(D, evs):
         ftl = D.ft(ev, "ft_run0.csv.gz", f"FT_{D.cfg['SINGLE'][ev][1]}+seg")
         fg = D.fg[ev]
         ub = D.ub(ev)
-        for k in sorted(int(x) for x in D.cfg["PICK"][ev]):
-            runs, single, chg = D.ft_runs(ev, k)
+        for k in sorted(int(x) for x in D.cfg[key][ev]):
+            runs, single, chg = D.ft_runs(ev, k, key)
             seeds = [s for s in range(5) if (k, s) in e and all((k, s) in R for R in runs + single)]
             stems = sorted(set.intersection(*[set(e[(k, s)]) for s in seeds],
                                             *[set(R[(k, s)]) for R in runs + single for s in seeds]))
@@ -155,10 +156,109 @@ def r3(D, evs):
             per = lambda X: np.array([np.mean([X[(k, s)][st] for s in seeds]) for st in stems])
             out[(ev, k)] = dict(
                 seeds=len(seeds), n=len(stems), ours=ours.mean(), res=res, label=label, res1=res1, label1=label1,
-                pick=D.cfg["PICK"][ev][str(k)], changed=chg, guard=sum(g.values()),
+                pick=D.cfg[key][ev][str(k)], changed=chg, guard=sum(g.values()),
                 s3=np.mean([s3[st] for st in stems]), L=per(L).mean(), ftl=per(ftl).mean(),
                 ft=np.mean([r["ft"] for r in res]), ft1=np.mean([r["ft"] for r in res1]),
                 ub=np.mean([ub[st] for st in stems]))
+    return out
+
+
+# ---------------------------------------------------------------- sensitivity analyses requested in internal review (20 Dec 2026)
+def gt_fg(D, ev):
+    return {r["stem"]: int(r["fg_pixels"]) for r in rows(D.p(ev, "gt_fg.csv.gz"))}
+
+
+def r3_sens(D, evs, guard_fuse=True, guard_ft=False, nonempty=False):
+    """Same statistics as r3(), with (a) the empty-support guard on/off for fusion, (b) the same guard given to FT
+    (FT replaced by zero-shot SAM 3 at the tune variant when the support has < 1% foreground), (c) only eval images
+    whose reference mask is not empty. Also returns draw-level quantities (per-draw Fuse - FT, mean of the runs)."""
+    rng = np.random.default_rng(0)
+    out = {}
+    for ev in evs:
+        s3 = D.s3(ev)
+        e = D.e2e(ev, "agree", "A")
+        fg = D.fg[ev]
+        keep = {st for st, n in gt_fg(D, ev).items() if n > 0} if nonempty else None
+        for k in sorted(int(x) for x in D.cfg["PICK"][ev]):
+            runs, single, chg = D.ft_runs(ev, k)
+            seeds = [s for s in range(5) if (k, s) in e and all((k, s) in R for R in runs + single)]
+            stems = sorted(set.intersection(*[set(e[(k, s)]) for s in seeds],
+                                            *[set(R[(k, s)]) for R in runs + single for s in seeds]))
+            if keep is not None:
+                stems = [st for st in stems if st in keep]
+            g = {s: fg[f"{k}_{s}"]["frac"] < 0.01 for s in seeds}
+            gf = {s: g[s] and guard_fuse for s in seeds}
+            gt = {s: g[s] and guard_ft for s in seeds}
+            ours = np.array([np.mean([s3[st] if gf[s] else e[(k, s)][st] for s in seeds]) for st in stems])
+            res = []
+            for R in runs:
+                B = np.array([np.mean([s3[st] if gt[s] else R[(k, s)][st] for s in seeds]) for st in stems])
+                d, lo, hi = boot(ours - B, rng)
+                res.append(dict(ft=B.mean(), d=d, lo=lo, hi=hi, sig="+" if lo > 0 else ("-" if hi < 0 else "0")))
+            sigs = {r["sig"] for r in res}
+            label = ("ROBUST " + res[0]["sig"]) if (len(sigs) == 1 and sigs != {"0"}) else ("all ns" if sigs == {"0"} else "within FT variability")
+            per_draw = []
+            for s in seeds:
+                o = np.mean([s3[st] if gf[s] else e[(k, s)][st] for st in stems])
+                f = np.mean([np.mean([s3[st] if gt[s] else R[(k, s)][st] for st in stems]) for R in runs])
+                per_draw.append(o - f)
+            out[(ev, k)] = dict(n=len(stems), ours=ours.mean(), ft=np.mean([r["ft"] for r in res]), res=res, label=label,
+                                d=np.mean([r["d"] for r in res]), draw=per_draw)
+    return out
+
+
+def hboot(Dm, rng, nb=NBOOT, groups=None, chunk=250):
+    """Two-level bootstrap of the mean of Dm (draws x images): resample draws, then images (or, if groups is given,
+    clusters of images, e.g. IRF bed blocks). Returns mean and 95% percentile interval."""
+    S, T = Dm.shape
+    means = []
+    if groups is not None:
+        ids = sorted(set(groups))
+        members = [np.where(np.asarray(groups) == g)[0] for g in ids]
+    for start in range(0, nb, chunk):
+        b = min(chunk, nb - start)
+        di = rng.integers(0, S, (b, S))
+        for i in range(b):
+            if groups is None:
+                ii = rng.integers(0, T, T)
+            else:
+                ii = np.concatenate([members[j] for j in rng.integers(0, len(members), len(members))])
+            means.append(Dm[di[i]][:, ii].mean())
+    return Dm.mean(), np.percentile(means, 2.5), np.percentile(means, 97.5)
+
+
+def r3_hier(D, evs):
+    """R3 cells with the two-level (draw x image) bootstrap; IRF resamples bed blocks instead of single images.
+    Also L alone vs FT (same rule, image-level bootstrap as in r3)."""
+    rng = np.random.default_rng(0)
+    out = {}
+    for ev in evs:
+        s3 = D.s3(ev)
+        e = D.e2e(ev, "agree", "A")
+        L = D.e2e(ev, "tune", "B_pix")
+        fg = D.fg[ev]
+        blocks = None
+        if ev == "irf_test":
+            blocks = {r["stem"]: r["block"] for r in rows(D.p(ev, "blocks.csv.gz"))}
+        for k in sorted(int(x) for x in D.cfg["PICK"][ev]):
+            runs, single, chg = D.ft_runs(ev, k)
+            seeds = [s for s in range(5) if (k, s) in e and all((k, s) in R for R in runs + single)]
+            stems = sorted(set.intersection(*[set(e[(k, s)]) for s in seeds],
+                                            *[set(R[(k, s)]) for R in runs + single for s in seeds]))
+            g = {s: fg[f"{k}_{s}"]["frac"] < 0.01 for s in seeds}
+            O = np.array([[s3[t] if g[s] else e[(k, s)][t] for t in stems] for s in seeds])
+            grp = [blocks[t] for t in stems] if blocks else None
+            hres, lres = [], []
+            for R in runs:
+                F = np.array([[R[(k, s)][t] for t in stems] for s in seeds])
+                m, lo, hi = hboot(O - F, rng, groups=grp)
+                hres.append("+" if lo > 0 else ("-" if hi < 0 else "0"))
+                Lv = np.array([np.mean([L[(k, s)][t] for s in seeds]) for t in stems])
+                Fv = F.mean(axis=0)
+                d, lo2, hi2 = boot(Lv - Fv, rng)
+                lres.append(dict(d=d, sig="+" if lo2 > 0 else ("-" if hi2 < 0 else "0")))
+            lab = lambda sigs: ("ROBUST " + sigs[0]) if (len(set(sigs)) == 1 and sigs[0] != "0") else ("all ns" if set(sigs) == {"0"} else "within FT variability")
+            out[(ev, k)] = dict(hlabel=lab(hres), llabel=lab([r["sig"] for r in lres]), ld=np.mean([r["d"] for r in lres]))
     return out
 
 
@@ -231,12 +331,12 @@ def ub_r1b(D, evs):
 
 
 # ---------------------------------------------------------------- r1_report.py PRIMARY block (single-lr FT = run0)
-def r1_primary(D, evs):
+def r1_primary(D, evs, run="ft_run0.csv.gz"):
     units = []
     for ev in evs:
         md = D.cfg["MODE"][ev]
         cv = D.supcv(ev)
-        ft = D.ft(ev, "ft_run0.csv.gz", f"FT_{md}")
+        ft = D.ft(ev, run, f"FT_{md}")
         ftl = D.ft(ev, "ft_run0.csv.gz", f"FT_{md}+seg")
         e2 = D.e2e(ev, "agree", "A")
         for d in sorted(cv):
@@ -622,6 +722,9 @@ def main():
     N.put("guard.total", str(sum(c["guard"] for c in R3.values())))
     N.put("guard.cells", ", ".join(f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in sorted(R3, key=lambda c: (TABLE_ORDER.index(c[0]), c[1]))
                                    if R3[(ev, k)]["guard"]))
+    below = [f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in sorted(R3, key=lambda c: (TABLE_ORDER.index(c[0]), c[1]))
+             if R3[(ev, k)]["ours"] < R3[(ev, k)]["s3"]]
+    N.put("FuseBelowS3.list", ", ".join(below) if below else "none")
     # ---- robustness counts
     def count(cells, key):
         labs = [R3[c][key] for c in cells]
@@ -750,6 +853,137 @@ def main():
                 lab = {"ROBUST +": "fuse", "ROBUST -": "ft", "all ns": "ns", "within FT variability": "var"}[c["label"]]
                 f.write(f"{SHORT[ev]} {k} {np.mean(ds):.4f} {min(ds):.4f} {max(ds):.4f} {max(ds) - np.mean(ds):.4f} {np.mean(ds) - min(ds):.4f} {lab}\n")
 
+    # ---- data for the H2 figure: per draw, SegFormer learner, five public datasets (definitions as in h1()):
+    #      x = L - S3 (signed accuracy difference), y = gain = A - max(L, S3); known failure draws flagged
+    s3m = {(r["ev"], r["variant"]): float(r["mean_iou"])
+           for r in csv.DictReader(open(os.path.join(root, "analysis", "s3_variant_means.csv")))}
+    with open(os.path.join(latex, "tables", "fig_h2.dat"), "w") as f:
+        f.write("ds k seed x gain known\n")
+        for r in csv.DictReader(open(os.path.join(root, "analysis", "h1_per_draw.csv"))):
+            if r["learner"] != "seg":
+                continue
+            A, L, m = float(r["A"]), float(r["L"]), s3m[(r["ev"], r["variant"])]
+            kn = int((r["ev"], int(r["k"]), int(r["seed"])) in KNOWN)
+            f.write(f"{SHORT[r['ev']]} {r['k']} {r['seed']} {L - m:.4f} {A - max(L, m):.4f} {kn}\n")
+
+    # ---- sensitivity analyses (internal review, 20 Dec 2026)
+    ALL = PUBLIC_R3_ORDER + ["irf_test"]
+    SEN = {"main": r3_sens(D, ALL), "ng": r3_sens(D, ALL, guard_fuse=False), "sg": r3_sens(D, ALL, guard_ft=True),
+           "ne": r3_sens(D, ["gf_test", "va_test"], nonempty=True)}
+    for tag in ("ng", "sg"):
+        labs = [c["label"] for c in SEN[tag].values()]
+        N.put(f"S.{tag}.robust", str(sum(l.startswith("ROBUST") for l in labs)))
+        N.put(f"S.{tag}.fuse", str(sum(l == "ROBUST +" for l in labs)))
+        N.put(f"S.{tag}.ft", str(sum(l == "ROBUST -" for l in labs)))
+        for ev, k in (("gf_test", 1), ("pb_val", 1)):
+            c = SEN[tag][(ev, k)]
+            N.put(f"S.{tag}.{SHORT[ev]}.{k}.d", sgt(c["d"])); N.put(f"S.{tag}.{SHORT[ev]}.{k}.label", LAB[c["label"]])
+            N.put(f"S.{tag}.{SHORT[ev]}.{k}.ours", f3(c["ours"])); N.put(f"S.{tag}.{SHORT[ev]}.{k}.ft", f3(c["ft"]))
+    for (ev, k), c in SEN["ne"].items():
+        b = f"S.ne.{SHORT[ev]}.{k}"
+        N.put(f"{b}.d", sgt(c["d"])); N.put(f"{b}.label", LAB[c["label"]]); N.put(f"{b}.ours", f3(c["ours"])); N.put(f"{b}.ft", f3(c["ft"]))
+    nechanged = [f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k), c in sorted(SEN["ne"].items(), key=lambda x: (TABLE_ORDER.index(x[0][0]), x[0][1]))
+                 if c["label"] != R3[(ev, k)]["label"]]
+    N.put("S.ne.changed", ", ".join(nechanged) if nechanged else "none")
+    for ev in TABLE_ORDER:
+        f = gt_fg(D, ev)
+        N.put(f"Empty.{SHORT[ev]}.n", str(sum(v == 0 for v in f.values()))); N.put(f"Empty.{SHORT[ev]}.total", str(len(f)))
+    # draw level: in how many of the draws is Fuse above FT (mean of the FT runs), and the SD over draws
+    dl_mixed = []
+    for (ev, k), c in SEN["main"].items():
+        pos = sum(x > 0 for x in c["draw"])
+        N.put(f"DL.{SHORT[ev]}.{k}.pos", str(pos)); N.put(f"DL.{SHORT[ev]}.{k}.n", str(len(c["draw"])))
+        N.put(f"DL.{SHORT[ev]}.{k}.sd", f"{np.std(c['draw'], ddof=1):.3f}")
+        if R3[(ev, k)]["label"].startswith("ROBUST") and 0 < pos < len(c["draw"]):
+            dl_mixed.append(f"{SHORT[ev]}~$k{{=}}{k}$")
+    N.put("DL.mixed.n", str(len(dl_mixed))); N.put("DL.mixed.list", ", ".join(dl_mixed) if dl_mixed else "none")
+    # R1 with each of the three FT runs on the eval side
+    for i in (1, 2):
+        P = r1_primary(D, PUBLIC_R1_ORDER, f"ft_run{i}.csv.gz")
+        for f in ("dft", "dftlo", "dfthi", "dou", "doulo", "douhi"):
+            N.put(f"R1.run{i}.{f}", sgt(P[f], 4))
+        N.put(f"R1.run{i}.crit", "met" if P["crit"] else "not met")
+    for fkey, tg in (("f1", "single"), ("fk", "perk")):
+        fails = []
+        for ev in PUBLIC_UB_ORDER:
+            r = R1per[(ev, fkey)]
+            if r["dftlo"] <= -0.005:
+                fails.append(f"{SHORT[ev]} (vs FT)")
+            if r["doulo"] <= -0.005:
+                fails.append(f"{SHORT[ev]} (vs Fuse)")
+        N.put(f"R1.fail.{tg}", ", ".join(sorted(fails, key=lambda x: TABLE_ORDER.index([e for e in TABLE_ORDER if SHORT[e] == x.split()[0]][0]))) or "none")
+    for ev in PUBLIC_R1_ORDER:
+        r = R1per[(ev, "f1")]
+        N.put(f"R1.{SHORT[ev]}1.dftlo3", sgt(r["dftlo"], 4))
+    # FT learning-rate selection cost (estimate): 5 learning rates x 3 seeds per support size, each one FT run
+    for ev in PUBLIC_UB_ORDER:
+        N.put(f"H5.{SHORT[ev]}.ftsel", f"{15 * H5[(ev, 'T_FT', 5)]['s'] / 60:.0f}")
+    TS5 = [H5[(e, "T_L", 5)]["s"] + H5[(e, "T_sel", 5)]["s"] for e in PUBLIC_UB_ORDER]
+    N.put("H5.fuse5.min", f"{min(TS5) / 60:.0f}"); N.put("H5.fuse5.max", f"{max(TS5) / 60:.0f}")
+    write_sens_table(os.path.join(latex, "supp_tables", "sens.tex"), R3, SEN)
+    HI = r3_hier(D, ALL)
+    labs = {c: HI[c]["hlabel"] for c in HI}
+    N.put("HB.robust", str(sum(l.startswith("ROBUST") for l in labs.values())))
+    N.put("HB.fuse", str(sum(l == "ROBUST +" for l in labs.values()))); N.put("HB.ft", str(sum(l == "ROBUST -" for l in labs.values())))
+    lost = [f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in sorted(HI, key=lambda c: (TABLE_ORDER.index(c[0]), c[1]))
+            if R3[(ev, k)]["label"].startswith("ROBUST") and not labs[(ev, k)].startswith("ROBUST")]
+    N.put("HB.lost.n", str(len(lost))); N.put("HB.lost.list", ", ".join(lost) if lost else "none")
+    N.put("HB.irf", "all robust for fusion" if all(labs[("irf_test", k)] == "ROBUST +" for k in (1, 5, 10, 20)) else "not all robust")
+    lw = [f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in sorted(HI, key=lambda c: (TABLE_ORDER.index(c[0]), c[1])) if HI[(ev, k)]["llabel"] == "ROBUST +"]
+    N.put("LvsFT.lwins.n", str(len(lw))); N.put("LvsFT.lwins.list", ", ".join(lw) if lw else "none")
+    for k in (5, 10, 20):
+        N.put(f"LvsFT.IRF.{k}.d", sgt(HI[("irf_test", k)]["ld"])); N.put(f"LvsFT.IRF.{k}.label", LAB[HI[("irf_test", k)]["llabel"]])
+    with open(os.path.join(latex, "supp_tables", "hier.tex"), "w") as f:
+        rb = defaultdict(list)
+        for ev in TABLE_ORDER:
+            for k in sorted(k for (e, k) in R3 if e == ev):
+                rb[ev].append(f"{k} & {LAB[R3[(ev, k)]['label']]} & {LAB[HI[(ev, k)]['hlabel']]} & {sg(HI[(ev, k)]['ld'])} ({LAB[HI[(ev, k)]['llabel']]})")
+    tab(os.path.join(latex, "supp_tables", "hier.tex"), "llccr",
+        r"Dataset & $k$ & Fuse vs FT (main) & Fuse vs FT (draws $\times$ images) & L$-$FT \\", grouped(rb))
+    N.put("IRF.blocks.n", str(len({r["block"] for r in rows(D.p("irf_test", "blocks.csv.gz"))})))
+    order = sorted(R3, key=lambda c: (TABLE_ORDER.index(c[0]), c[1]))
+    gmax = D.cfg.get("GRIDMAX", {ev: "1e-4" for ev in D.cfg["PICK"]})   # bundles before R3x: grid 1e-6 ... 1e-4
+    top = [f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in order if D.cfg["PICK"][ev][str(k)][0] == gmax[ev]]
+    N.put("PICK.top.n", str(len(top))); N.put("PICK.top.list", ", ".join(top) if top else "none")
+    N.put("PICK.bottom.n", str(sum(D.cfg["PICK"][ev][str(k)][0] == "1e-6" for (ev, k) in R3)))
+    if "PICK_R3" in D.cfg:   # R3x (PLAN 2026-12-20 14:30): primary pick over the extended grid, R3 next to it
+        r3top = [f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in order if D.cfg["PICK_R3"][ev][str(k)][0] == "1e-4"]
+        N.put("R3X.r3top.n", str(len(r3top))); N.put("R3X.r3top.list", ", ".join(r3top))
+        ext = [ev for ev in TABLE_ORDER if gmax[ev] != "1e-4"]
+        N.put("R3X.ext.list", ", ".join(SHORT[ev] for ev in ext))
+        N.put("R3X.ext.cells", str(sum(1 for (ev, k) in R3 if ev in ext)))
+        N.put("R3X.at3e4.n", str(sum(D.cfg["PICK"][ev][str(k)][0] == "3e-4" for (ev, k) in R3)))
+        chg = [(ev, k) for (ev, k) in order if D.cfg["PICK"][ev][str(k)] != D.cfg["PICK_R3"][ev][str(k)]]
+        N.put("R3X.chg.n", str(len(chg)))
+        N.put("R3X.chg.list", ", ".join(f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in chg))
+        R3o = {**r3(D, PUBLIC_R3_ORDER, "PICK_R3"), **r3(D, ["irf_test"], "PICK_R3")}
+        flip = [(ev, k) for (ev, k) in order if R3o[(ev, k)]["label"] != R3[(ev, k)]["label"]]
+        assert all(c in chg for c in flip)
+        N.put("R3X.flip.n", str(len(flip)))
+        N.put("R3X.flip.list", ", ".join(f"{SHORT[ev]}~$k{{=}}{k}$ ({LAB[R3o[c]['label']]} $\\to$ {LAB[R3[c]['label']]})"
+                                          for c in flip for ev, k in [c]) if flip else "none")
+        for tag, cells in (("pub", [c for c in R3 if c[0] != "irf_test"]), ("irf", [c for c in R3 if c[0] == "irf_test"]),
+                           ("all", list(R3))):
+            labs = [R3o[c]["label"] for c in cells]
+            N.put(f"R3o.{tag}.fuse", str(sum(l == "ROBUST +" for l in labs)))
+            N.put(f"R3o.{tag}.ft", str(sum(l == "ROBUST -" for l in labs)))
+            N.put(f"R3o.{tag}.robust", str(sum(l.startswith("ROBUST") for l in labs)))
+        N.put("R3X.maxdft", f"{max(abs(R3[c]['ft'] - R3o[c]['ft']) for c in chg):.3f}")   # eval FT change, R3x vs R3
+        rb = defaultdict(list)
+        for (ev, k) in chg:
+            o, c = R3o[(ev, k)], R3[(ev, k)]
+            b = f"{SHORT[ev]}.{k}"
+            N.put(f"{b}.r3.ft", f3(o["ft"])); N.put(f"{b}.r3.d", sgt(np.mean([r["d"] for r in o["res"]])))
+            N.put(f"{b}.r3.label", LAB[o["label"]]); N.put(f"{b}.r3.pick", f"{o['pick'][0]}\\,{o['pick'][1]}")
+            rb[ev].append(f"{k} & {o['pick'][0]}\\,{o['pick'][1]} & {f3(o['ft'])} & {sg(np.mean([r['d'] for r in o['res']]))} & "
+                          f"{LAB[o['label']]} & {c['pick'][0]}\\,{c['pick'][1]} & {f3(c['ft'])} & "
+                          f"{sg(np.mean([r['d'] for r in c['res']]))} & {LAB[c['label']]}")
+        tab(os.path.join(latex, "supp_tables", "r3x.tex"), "llcrrccrrc",
+            r"& & \multicolumn{4}{c}{R3 (grid $10^{-6}$--$10^{-4}$)} & \multicolumn{4}{c}{R3x (grid $10^{-6}$--$10^{-3}$)} \\"
+            "\n" r"Dataset & $k$ & lr & FT & Fuse$-$FT & R & lr & FT & Fuse$-$FT & R \\", grouped(rb))
+    for ev in PUBLIC_UB_ORDER:
+        N.put(f"H5.{SHORT[ev]}.r1cost", f"{5 * (H5[(ev, 'T_L', 5)]['s'] + H5[(ev, 'T_FT', 5)]['s']) / 60:.0f}")
+
     # ---- supplementary
     sd = os.path.join(latex, "supp_tables")
     os.makedirs(sd, exist_ok=True)
@@ -773,6 +1007,8 @@ def main():
         N.put(f"S.4way.reg{tg}", f"{F4['regret_always'][a]:.4f}")
         N.put(f"S.4way.pick{tg}", str(F4["picks"][a]))
         N.put(f"S.4way.best{tg}", str(F4["best"][a]))
+    ua = [c["b"] for c in SEC["cw_test"]["unet_fused_vs_alone"].values()]
+    N.put("S.unetalone.CW.min", f3(min(ua))); N.put("S.unetalone.CW.max", f3(max(ua)))
     write_supp_tables(sd, R3, P_pub, P_irf, SEC, H1)
     H4p = h4_test(root, lambda r: True)["perk"]
     write_supp_h(os.path.join(sd, "h.tex"), H4p, H1)
@@ -863,6 +1099,23 @@ def write_supp_tables(sd, R3, P_pub, P_irf, SEC, H1):
         r"Dataset & $k$ & Fuse & + SAM\,2 refinement ($-$Fuse) & + gated refinement ($-$Fuse) \\", grouped(rb))
 
 
+def write_sens_table(path, R3, SEN):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    rb = defaultdict(list)
+    for ev in TABLE_ORDER:
+        for k in sorted(k for (e, kk) in [x for x in R3] if e == ev for k in [kk]):
+            c, ng, sg_, m = R3[(ev, k)], SEN["ng"][(ev, k)], SEN["sg"][(ev, k)], SEN["main"][(ev, k)]
+            ne = SEN["ne"].get((ev, k))
+            d = np.mean([r["d"] for r in c["res"]])
+            cell = lambda x: f"{sg(x['d'])} ({LAB[x['label']]})"
+            pos = sum(x > 0 for x in m["draw"])
+            rb[ev].append(f"{k} & {sg(d)} ({LAB[c['label']]}) & {cell(ng)} & {cell(sg_)} & {cell(ne) if ne else '--'} & "
+                          f"{pos}/{len(m['draw'])} & {np.std(m['draw'], ddof=1):.3f}")
+    tab(path, "llrrrrcr",
+        r"Dataset & $k$ & Fuse$-$FT (main) & no guard & guard for both & non-empty refs & draws Fuse$>$FT & SD over draws \\",
+        grouped(rb))
+
+
 def write_supp_h(path, H4p, H1):
     rb = defaultdict(list)
     for ev in H_EVS:
@@ -877,7 +1130,7 @@ def write_supp_h(path, H4p, H1):
 def write_main_table(path, R3, UBpub, UBirf):
     L = [r"% generated by make_numbers.py -- do not edit by hand",
          r"\begin{tabular}{llrrrrrcr}", r"\toprule",
-         r"Dataset & $k$ & S3 & L & Fuse & FT & Fuse$-$FT & R & FT+L \\", r"\midrule"]
+         r"Dataset & $k$ & S3 & L & Fuse & FT & Fuse$-$FT [range over runs] & R & FT+L \\", r"\midrule"]
     for i, ev in enumerate(TABLE_ORDER):
         U = (UBirf if ev == "irf_test" else UBpub)[ev]["U"]
         ks = sorted(k for (e, k) in R3 if e == ev)

@@ -9,7 +9,7 @@ We compare two ways to segment plants from a few labelled images (k = 1 to 50):
   trained on the same k images (the "agree" rule with an empty-support guard).
   No SAM3 training.
 
-The study runs on five public datasets and one new aerial dataset (IRF ranunculus, own data),
+The study runs on five public datasets and one new top-view greenhouse dataset (IRF ranunculus, own data),
 with all choices fixed on a separate tune split and reported on an eval split.
 
 ## Repository layout
@@ -20,6 +20,11 @@ code/annotation/    tools used to build and label the IRF dataset
 results/            per-image results behind every number of the paper (gzip CSV, 20 MB)
 DATA.md             where to get each dataset and where to put it
 ```
+
+## Analysis plan
+
+[ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) holds the timestamped entries in which each analysis was specified,
+in the order they were written.
 
 ## Install
 
@@ -64,7 +69,8 @@ python make_numbers.py ../results <out_dir>
 
 This writes `numbers.tex`, the tables and the data of Figure 3, using only `results/`. It repeats the
 statistics of the report scripts exactly (same loops, same random draws). `export_bundle.py` is the script
-that built `results/` from the raw run folders; `make_fig_examples.py` draws Figure 2.
+that built `results/` from the raw run folders; `make_fig_examples.py` draws Figure 2; `fig_masks.py` (GPU) and `make_fig_masks.py` produce the mask figure
+(Figure 4); `make_numbers.py` also writes the data of Figures 3 and 5.
 
 ## Citation
 

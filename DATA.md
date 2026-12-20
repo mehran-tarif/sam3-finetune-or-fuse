@@ -11,7 +11,7 @@ source page if it differs.
 | PB | PhenoBench | pb_tune / pb_val | ICTE_PHENO | data/PhenoBench | CC BY-SA 4.0 (project README; the v1.1.0 archive README says CC BY-NC-SA 4.0) |
 | VA | VegAnn (Zenodo 7636408) | va_tune / va_test | ICTE_VEGANN | data/VegAnn | CC BY 4.0 |
 | CW | CWFID (github.com/cwfid/dataset) | cw_tune / cw_test | ICTE_CWFID | data/CWFID | no licence stated by the source; cite Haug and Ostermann 2015 |
-| IRF | IRF ranunculus, top-view aerial tiles from a greenhouse (own data, 80 tiles of 1024x1024, 30 tune / 50 eval, split by block) | irf_tune / irf_test | ICTE_IRF | data/IRF | CC BY 4.0, separate Zenodo record (DOI at release) |
+| IRF | IRF ranunculus, top-view tiles from a greenhouse (own data, 80 tiles of 1024x1024, 30 tune / 50 eval, split by block) | irf_tune / irf_test | ICTE_IRF | data/IRF | CC BY 4.0, separate Zenodo record (DOI at release) |
 
 Models: SAM3 weights are downloaded from their official source under their own licence; they are not
 redistributed here.

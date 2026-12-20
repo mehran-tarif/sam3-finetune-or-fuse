@@ -14,14 +14,25 @@ import numpy as np
 import r2_report as R2
 
 SINGLE = {"rf_valid": ("1e-4", "I"), "gf_test": ("3e-6", "I"), "pb_val": ("3e-5", "S"),
-          "va_test": ("1e-5", "I"), "cw_test": ("1e-4", "S")}
+          "va_test": ("1e-5", "I"), "cw_test": ("1e-4", "S"),
+          "irf_test": ("1e-4", "S")}  # irf_runs/picks.json (irf_select.py), added 2026-12-20
 PICK = {  # r3_select.py output on tune (PLAN 2026-12-18 08:30 and 11:40)
     "cw_test": {1: ("3e-6", "S"), 5: ("1e-4", "S"), 10: ("1e-4", "S"), 20: ("1e-4", "S")},
     "rf_valid": {1: ("3e-6", "S"), 5: ("1e-4", "I"), 10: ("1e-4", "I"), 20: ("3e-5", "S"), 50: ("1e-4", "S")},
     "gf_test": {1: ("1e-6", "S"), 5: ("3e-6", "I"), 10: ("3e-5", "S"), 20: ("1e-5", "I"), 50: ("1e-5", "I")},
     "va_test": {1: ("3e-6", "S"), 5: ("1e-5", "I"), 10: ("1e-5", "I"), 20: ("3e-5", "S"), 50: ("1e-5", "I")},
     "pb_val": {1: ("3e-6", "S"), 5: ("3e-5", "S"), 10: ("1e-5", "I"), 20: ("1e-4", "I"), 50: ("3e-5", "S")},
+    "irf_test": {1: ("1e-6", "S"), 5: ("1e-4", "S"), 10: ("1e-4", "S"), 20: ("1e-4", "S")},  # irf_runs/picks.json
 }
+# R3x (PLAN_compag.md 2026-12-20 14:30 and 15:23): the same rule over the extended grid 1e-6 ... 1e-3 (adds 3e-4 and
+# 1e-3), on the four datasets with a pick at the old grid edge 1e-4 (r3x_select.py -> analysis/r3x_picks.json).
+# GF and VA had no edge pick and keep their R3 picks. R3x is the primary FT baseline; R3 (PICK) is reported next to it.
+PICKX = {ev: dict(v) for ev, v in PICK.items()}
+PICKX["rf_valid"].update({5: ("3e-4", "S"), 10: ("3e-4", "I")})
+PICKX["pb_val"].update({5: ("3e-4", "S"), 10: ("3e-4", "I"), 20: ("3e-4", "S")})
+PICKX["cw_test"].update({10: ("3e-4", "S")})
+PICKX["irf_test"].update({10: ("3e-4", "S"), 20: ("3e-4", "S")})
+GRIDMAX = {ev: ("1e-3" if ev in ("rf_valid", "pb_val", "cw_test", "irf_test") else "1e-4") for ev in PICK}
 
 
 def compare(ours, runs, k, seeds, stems, rng):
@@ -38,7 +49,7 @@ def compare(ours, runs, k, seeds, stems, rng):
 
 def main():
     a = sys.argv[1:]
-    evs = list(PICK)
+    evs = [e for e in PICK if e != "irf_test"]  # irf only via "-- irf_test" (keeps the 5-dataset default output)
     if "--" in a:
         i = a.index("--")
         a, evs = a[:i], a[i + 1:]

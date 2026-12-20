@@ -30,7 +30,7 @@
     "SAM3",
     "fine-tuning",
     "precision agriculture",
-    "aerial imagery"
+    "top-view imagery"
   ],
   "description": "Code for the experiments of the paper (final title and DOI added at release). Datasets are not included; see DATA.md. The IRF ranunculus dataset is a separate Zenodo record."
 }
