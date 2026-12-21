@@ -314,3 +314,10 @@ make_numbers.py: everything that used the per-k pick now uses R3x; R3 labels are
 next to it (R3X.*, R3o.*, supp_tables/r3x.tex). On the old bundle the outputs are unchanged (checked byte by byte).
 
 Note added 2026-12-21: the 15:23 entry says 19 re-checked cells; the correct count is 18 (RF 5, PB 5, CW 4, IRF 4), with 8 picks changed.
+
+### Note added 2026-12-21 — times of the IRF annotation entries
+The header times of the entries "2026-12-19 13:40" (IRF registration) and its "14:05 AMENDMENT" are about 20 minutes later
+than the server file times: the first tile set (later superseded) was written 13:19–13:22 CET and the final tiles r01–r80
+13:46–13:47 CET. The annotation exports are named in UTC (13:28Z = 14:28 CET; the final export 13:47Z = 14:48 CET), so
+labelling took place between 13:47 and 14:48 CET, which fits the recorded active time (36.7 and 45 min). The order
+registration -> tile generation -> labelling -> label freeze -> experiment registration (15:20) is unchanged.

@@ -50,7 +50,7 @@ for the order of the steps:
 2. `sam3_zeroshot.py` – SAM3 zero-shot; prompt variant chosen on tune
 3. `sam3_promptsel.py`, `sam3_e2e.py` – small learner and fusion
 4. `sam3_ft.py` – FT learning-rate selection on tune; `sam3_ftfuse.py` – FT on eval
-5. `sam3_supcv.py` – decision rule (when to fine-tune) from the support set only
+5. `sam3_supcv.py` – decision rule (when to fine-tune) by cross-validation on the support set (FT learning rate fixed on tune)
 6. `seg_upper.py` – full-data reference model
 
 Reports: `r2_report.py`, `r3_report.py`, `r1_report.py`, `final_ub_r1b.py`
