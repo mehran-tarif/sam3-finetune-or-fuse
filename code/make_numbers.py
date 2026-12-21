@@ -163,6 +163,49 @@ def r3(D, evs, key="PICK"):
     return out
 
 
+# ---------------------------------------------------------------- post-hoc FT-oracle-lr stress test (= ft_oracle_lr.py)
+ORACLE_ORDER = ["gf_test", "rf_valid", "va_test", "cw_test"]
+LRNAME = {1e-06: "1e-6", 3e-06: "3e-6", 1e-05: "1e-5", 3e-05: "3e-5", 1e-04: "1e-4"}
+
+
+def oracle(D):
+    """PLAN 2026-12-17 18:10 (post-hoc, registered before computing): FT configuration chosen ON EVAL (biased towards
+    FT). oracle-k: the config with the best eval mean at that k; oracle-draw: the best config per draw. Fusion with the
+    guard against both, paired image bootstrap. Also FT's untrained start (ZS of the FT run's prompt, mode of the pick)."""
+    rng = np.random.default_rng(0)
+    out = {}
+    for ev in ORACLE_ORDER:
+        if not os.path.exists(D.p(ev, "ftgrid.csv.gz")):
+            continue
+        cfg = defaultdict(lambda: defaultdict(dict))
+        for r in rows(D.p(ev, "ftgrid.csv.gz")):
+            cfg[r["variant"]][(int(r["k"]), int(r["seed"]))][r["stem"]] = float(r["iou_code"])
+        s3, e, fg = D.s3(ev), D.e2e(ev, "agree", "A"), D.fg[ev]
+        names = sorted(n for n in cfg if n.startswith("FT@"))
+        for k in sorted({k for k, _ in e}):
+            seeds = [s for s in range(5) if (k, s) in e and all((k, s) in cfg[n] for n in names)]
+            if not seeds:
+                continue
+            stems = sorted(set.intersection(*[set(e[(k, s)]) for s in seeds],
+                                            *[set(cfg[n][(k, s)]) for n in names for s in seeds]))
+            g = {s: fg[f"{k}_{s}"]["frac"] < 0.01 for s in seeds}
+            per = lambda fn: np.array([np.mean([fn(s, st) for s in seeds]) for st in stems])
+            ours = per(lambda s, st: s3[st] if g[s] else e[(k, s)][st])
+            means = {n: np.mean([np.mean([cfg[n][(k, s)][t] for t in stems]) for s in seeds]) for n in names}
+            best = max(names, key=lambda n: means[n])
+            A = per(lambda s, st: cfg[best][(k, s)][st])
+            bestd = {s: max(names, key=lambda n: np.mean([cfg[n][(k, s)][t] for t in stems])) for s in seeds}
+            Bd = per(lambda s, st: cfg[bestd[s]][(k, s)][st])
+            da, la, ha = boot(ours - A, rng)
+            db, lb, hb = boot(ours - Bd, rng)
+            md = D.cfg["PICK"][ev][str(k)][1] if str(k) in D.cfg["PICK"][ev] else None
+            zs = per(lambda s, st: cfg[f"ZS_{md}"][(k, s)][st]).mean() if md and f"ZS_{md}" in cfg else None
+            lr, m = best[3:].split("_")
+            out[(ev, k)] = dict(ours=ours.mean(), best=f"{LRNAME[float(lr)]}\\,{m}", A=A.mean(), da=da, la=la, ha=ha,
+                                B=Bd.mean(), db=db, lb=lb, hb=hb, zs=zs)
+    return out
+
+
 # ---------------------------------------------------------------- sensitivity analyses requested in internal review (20 Dec 2026)
 def gt_fg(D, ev):
     return {r["stem"]: int(r["fg_pixels"]) for r in rows(D.p(ev, "gt_fg.csv.gz"))}
@@ -968,6 +1011,32 @@ def main():
             N.put(f"R3o.{tag}.fuse", str(sum(l == "ROBUST +" for l in labs)))
             N.put(f"R3o.{tag}.ft", str(sum(l == "ROBUST -" for l in labs)))
             N.put(f"R3o.{tag}.robust", str(sum(l.startswith("ROBUST") for l in labs)))
+    O = oracle(D)   # post-hoc FT-oracle-lr stress test (only bundles with ftgrid files)
+    if O:
+        sig = lambda d, lo, hi: "$^{*}$" if (lo > 0 or hi < 0) else ""
+        for (ev, k), c in O.items():
+            b = f"Oracle.{SHORT[ev]}.{k}"
+            N.put(f"{b}.d", sgt(c["da"])); N.put(f"{b}.lo", sgt(c["la"])); N.put(f"{b}.hi", sgt(c["ha"]))
+            N.put(f"{b}.ft", f3(c["A"])); N.put(f"{b}.cfg", c["best"])
+            if c["zs"] is not None:
+                N.put(f"ZSstart.{SHORT[ev]}.{k}", f3(c["zs"]))
+        wins = [(ev, k) for (ev, k) in order if (ev, k) in O and R3[(ev, k)]["label"] == "ROBUST +"]
+        kept = [c for c in wins if O[c]["la"] > 0]
+        lost = [c for c in wins if O[c]["la"] <= 0]
+        fmt = lambda cs: ", ".join(f"{SHORT[ev]}~$k{{=}}{k}$" for (ev, k) in cs) if cs else "none"
+        N.put("Oracle.wins.n", str(len(wins))); N.put("Oracle.kept.n", str(len(kept))); N.put("Oracle.kept.list", fmt(kept))
+        N.put("Oracle.lost.n", str(len(lost))); N.put("Oracle.lost.list", fmt(lost))
+        N.put("Oracle.draw.kept.list", fmt([c for c in wins if O[c]["lb"] > 0]))
+        rb = defaultdict(list)
+        for (ev, k) in sorted(O, key=lambda c: (TABLE_ORDER.index(c[0]), c[1])):
+            c = O[(ev, k)]
+            rb[ev].append(f"{k} & {f3(c['ours'])} & {f3(R3[(ev, k)]['ft'])} & {c['best']} & {f3(c['A'])} & "
+                          f"{sg(c['da'])}{sig(c['da'], c['la'], c['ha'])} & {f3(c['B'])} & {sg(c['db'])}{sig(c['db'], c['lb'], c['hb'])}")
+        os.makedirs(os.path.join(latex, "supp_tables"), exist_ok=True)
+        tab(os.path.join(latex, "supp_tables", "oracle.tex"), "llrrcrrrr",
+            r"Dataset & $k$ & Fuse & FT (tune) & oracle config & FT (oracle-$k$) & Fuse$-$oracle-$k$ & FT (oracle-draw) & Fuse$-$oracle-draw \\",
+            grouped(rb))
+    if "PICK_R3" in D.cfg:
         N.put("R3X.maxdft", f"{max(abs(R3[c]['ft'] - R3o[c]['ft']) for c in chg):.3f}")   # eval FT change, R3x vs R3
         rb = defaultdict(list)
         for (ev, k) in chg:

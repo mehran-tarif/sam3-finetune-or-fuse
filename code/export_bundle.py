@@ -16,6 +16,8 @@ as the raw run outputs, so every number can be recomputed without a GPU. Layout:
   <out>/<ev>/supcv.csv.gz                 support cross-validation (R1)
   <out>/<ev>/gt_fg.csv.gz                 reference foreground fraction of every eval image
   <out>/irf_test/blocks.csv.gz            bed block and date of every IRF eval tile
+  <out>/<ev>/ftgrid.csv.gz                RF, GF, VA, CW: FT at every grid config on eval, one run, and its untrained
+                                          start ZS_I / ZS_S (post-hoc FT-oracle-lr stress test only)
   five public datasets only (secondary baselines and post-hoc analyses):
   <out>/<ev>/ours_{unet,dlv3p}.csv.gz     fusion with a U-Net / DeepLabv3+ learner (A) and the CNN alone (B_pix)
   <out>/<ev>/sam3fs.csv.gz                SAM 3 adapted without fine-tuning: ZS_sel, EX_sel, PT (tune-picked lr)
@@ -35,6 +37,7 @@ import r3_report as R3
 
 B = ".."
 EVS = ["rf_valid", "gf_test", "pb_val", "va_test", "cw_test", "irf_test"]
+ORACLE = ("rf_valid", "gf_test", "va_test", "cw_test")   # datasets with an FT learning-rate grid on eval (PB has none)
 # prompt-tuning pick per dataset (selected on tune at k in {5,10}; PLAN_compag.md 2026-12-14/16): (run folder, variant)
 SECONDARY = {"rf_valid": ("sam3fs_full_pick", "PT_sel"), "gf_test": ("sam3fs_full", "PT@0.008_I"),
              "pb_val": ("sam3fs_full_pick", "PT_S"), "va_test": ("sam3fs_full_pick", "PT_S"),
@@ -113,6 +116,13 @@ def main():
                 n[f"kpick_{lr}_{i}"] = write(
                     rows(f"{B}/sam3ft_kpick/rep{i}/lr{lr}/{ev}/sam3ft_per_image.csv", lambda r: r["variant"] in {"FT_I", "FT_S"}),
                     FT, f"{d}/ft_kpick_lr{lr}_rep{i}.csv.gz")
+        if ev in ORACLE:   # post-hoc FT-oracle-lr stress test (PLAN 2026-12-17 18:10): one FT run per config on eval
+            def grid():      # FT@<lr>_<mode> and the untrained start ZS_I / ZS_S of the same runs (same prompt rule)
+                yield from rows(f"{B}/sam3ft_full/{ev}/sam3ft_per_image.csv", lambda r: r["variant"].startswith(("FT@", "ZS_")))
+                if ev == "cw_test":   # CW lr 1e-4 ran separately
+                    for r in rows(f"{B}/sam3ft_full_extra/{ev}/sam3ft_per_image.csv", lambda r: r["variant"] in {"FT_I", "FT_S"}):
+                        yield dict(r, variant="FT@0.0001_" + r["variant"][-1])
+            n["ftgrid"] = write(grid(), FT, f"{d}/ftgrid.csv.gz")
         # reference foreground fraction per eval image (empty-reference sensitivity analysis)
         import common
         def fg_rows():
