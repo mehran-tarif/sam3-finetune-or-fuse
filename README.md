@@ -1,6 +1,6 @@
 # Few-shot plant segmentation: fine-tuning SAM3 vs. training-free fusion
 
-Code for the paper *(title and DOI added at release)*.
+Code for the paper "Fine-tuning versus fusion for adapting SAM 3 to plant segmentation with few labelled images: a controlled comparison on six datasets".
 
 We compare two ways to segment plants from a few labelled images (k = 1 to 50):
 
@@ -39,7 +39,7 @@ SAM3 weights are downloaded from their official source under their own licence.
 ## Data
 
 See [DATA.md](DATA.md). Datasets go under `data/` or are set with the environment
-variables listed there. The IRF dataset is a separate Zenodo record (DOI in DATA.md).
+variables listed there. The IRF dataset is a separate Zenodo record, https://doi.org/10.5281/zenodo.25539662; `code/prepare_irf.py` puts it in the layout the code reads.
 
 ## Run
 

@@ -32,5 +32,13 @@
     "precision agriculture",
     "top-view imagery"
   ],
-  "description": "Code for the experiments of the paper (final title and DOI added at release). Datasets are not included; see DATA.md. The IRF ranunculus dataset is a separate Zenodo record."
+  "description": "Code for the experiments of the paper \"Fine-tuning versus fusion for adapting SAM 3 to plant segmentation with few labelled images: a controlled comparison on six datasets\". Datasets are not included; see DATA.md. The IRF ranunculus dataset is a separate Zenodo record: https://doi.org/10.5281/zenodo.25539662.",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25539662",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ]
 }
