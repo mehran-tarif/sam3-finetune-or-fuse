@@ -2,6 +2,8 @@
 
 Code for the paper "Fine-tuning versus fusion for adapting SAM 3 to plant segmentation with few labelled images: a controlled comparison on six datasets".
 
+Paper: [arXiv:2612.37845](https://arxiv.org/abs/2612.37845)
+
 We compare two ways to segment plants from a few labelled images (k = 1 to 50):
 
 - **FT**: fine-tune SAM3 on the k support images.
