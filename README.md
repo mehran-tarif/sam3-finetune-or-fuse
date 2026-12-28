@@ -1,4 +1,4 @@
-# Few-shot plant segmentation: fine-tuning SAM3 vs. training-free fusion
+# Few-shot plant segmentation: fine-tuning SAM3 vs. fusion with a small network
 
 Code for the paper "Fine-tuning versus fusion for adapting SAM 3 to plant segmentation with few labelled images: a controlled comparison on six datasets".
 
@@ -11,8 +11,9 @@ We compare two ways to segment plants from a few labelled images (k = 1 to 50):
   trained on the same k images (the "agree" rule with an empty-support guard).
   No SAM3 training.
 
-The study runs on five public datasets and one new top-view greenhouse dataset (IRF ranunculus, own data),
-with all choices fixed on a separate tune split and reported on an eval split.
+The study runs on five public datasets and one new top-view greenhouse dataset (IRF ranunculus, own data).
+In the main comparison, choices that need labels are made on a separate tune split and results are reported on an eval split.
+Eval results of the public datasets were seen while the fusion was developed.
 
 ## Repository layout
 

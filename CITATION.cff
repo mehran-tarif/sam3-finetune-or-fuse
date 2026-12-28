@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Few-shot plant segmentation: fine-tuning SAM3 versus training-free fusion (code)"
+title: "Few-shot plant segmentation: fine-tuning SAM3 versus fusion with a small network (code)"
 type: software
 license: MIT
 authors:

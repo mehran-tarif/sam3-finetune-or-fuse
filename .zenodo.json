@@ -1,5 +1,5 @@
 {
-  "title": "Few-shot plant segmentation: fine-tuning SAM3 versus training-free fusion (code)",
+  "title": "Few-shot plant segmentation: fine-tuning SAM3 versus fusion with a small network (code)",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
