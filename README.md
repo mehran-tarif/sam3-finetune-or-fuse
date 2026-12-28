@@ -29,6 +29,8 @@ DATA.md             where to get each dataset and where to put it
 [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) holds the timestamped entries in which each analysis was specified,
 in the order they were written. The analyses added after version 1.0.0 (training steps of the small network, teacher-student test,
 fusion against the small network alone, comparison with the k labels only) are at the end of the file, under their own heading and version note.
+"Pre-registered" in the scripts and in the plan means that an entry was written into this plan before the results existed; the plan was
+kept by the authors and was not registered with an external service.
 
 ## Install
 

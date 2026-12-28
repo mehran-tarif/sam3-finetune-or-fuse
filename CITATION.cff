@@ -21,4 +21,4 @@ authors:
     orcid: "https://orcid.org/0000-0002-0775-939X"
     affiliation: "Department of Computer Science, University of Verona, Verona, Italy"
 repository-code: "https://github.com/mehran-tarif/sam3-finetune-or-fuse"
-version: "1.0.0"
+version: "1.1.0"

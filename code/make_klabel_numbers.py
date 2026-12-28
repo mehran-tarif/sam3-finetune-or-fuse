@@ -1,4 +1,5 @@
-"""Numbers and supplementary tables for (a) fusion against the small network alone and (b) the comparison with the k labels only (no GPU).
+"""Numbers and supplementary tables for (a) fusion against the small network alone and (b) the comparison with the k labels only (no GPU);
+also the post-hoc count of cells where fine-tuned SAM 3 is robustly better or worse than zero-shot SAM 3 (tune variant).
 usage (from code/): python make_klabel_numbers.py ../results <out_dir>   after make_numbers.py with the same <out_dir>
 Runs transfer_report.py, then writes numbers_klabel.tex, numbers_klabel_list.txt, supp_tables/hier_fl.tex (= supp_tables/hier.tex plus the
 column Fuse - L) and supp_tables/klabel.tex to <out_dir>. Bootstrap as in make_numbers.py."""
@@ -10,7 +11,7 @@ import sys
 
 import numpy as np
 
-from make_numbers import Data, SHORT, TABLE_ORDER, boot
+from make_numbers import Data, SHORT, TABLE_ORDER, boot, compare
 
 RES, OUT = map(os.path.abspath, sys.argv[1:3])
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "transfer_report.py"), RES, OUT], check=True, stdout=subprocess.DEVNULL)
@@ -58,6 +59,18 @@ win = [q for q in FL if lab[q][0] == "$+$"]
 lw = [q for q in win if lab[q][1] == "$+$"]
 assert len(win) == int(main["R3.all.fuse"])
 N["FL.wins"], N["FL.winsL"], N["FL.winsLcells"] = len(win), len(lw), cells(lw)
+N["FL.winsLgain"] = cells([q for q in lw if FL[q][1] == "+"])   # of these, cells where adding SAM 3 still gives a significant gain
+
+# fine-tuned SAM 3 (per-k pick, three runs) against zero-shot SAM 3 at the tune variant (post-hoc count, three-run rule)
+ZS = {}
+for ev in TABLE_ORDER:
+    s3 = D.s3(ev)
+    st = sorted(s3)
+    for k in sorted(int(x) for x in D.cfg["PICK"][ev]):
+        res, _ = compare(np.array([s3[t] for t in st]), D.ft_runs(ev, k)[0], k, range(5), st, np.random.default_rng(0))   # S3 - FT
+        ZS[f"{SHORT[ev]}.{k}"] = {"-": "+", "+": "-", "0": "0"}[res[0]["sig"]] if len({x["sig"] for x in res}) == 1 else "var"   # sign of FT - S3
+N["ZS.n"], N["ZS.better"], N["ZS.worse"] = len(ZS), *(sum(x == s for x in ZS.values()) for s in "+-")
+N["ZS.worsecells"], N["ZS.othercells"] = cells([q for q in ZS if ZS[q] == "-"]), cells([q for q in ZS if ZS[q] in ("0", "var")])
 
 # (b) k labels only: fixed FT configuration from the other datasets, Fuse without the guard, one FT run per cell
 C, S = K["cells"], K["summary"]
