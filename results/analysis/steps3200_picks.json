@@ -1,0 +1,170 @@
+{
+ "rf_valid": {
+  "pick800": {
+   "5_0": "S_flower_0.7",
+   "5_1": "S_flower_0.7",
+   "5_2": "S_flower_0.7",
+   "10_0": "S_flower_0.7",
+   "10_1": "S_flower_0.7",
+   "10_2": "S_flower_0.7",
+   "20_0": "S_flower_0.7",
+   "20_1": "S_flower_0.7",
+   "20_2": "S_flower_0.7",
+   "50_0": "S_flower_0.7",
+   "50_1": "S_flower_0.7",
+   "50_2": "S_flower_0.7"
+  },
+  "pick3200": {
+   "5_0": "S_flower_0.7",
+   "5_1": "S_flower_0.7",
+   "5_2": "S_flower_0.7",
+   "10_0": "S_flower_0.7",
+   "10_1": "S_flower_0.7",
+   "10_2": "S_flower_0.7",
+   "20_0": "S_flower_0.7",
+   "20_1": "S_flower_0.7",
+   "20_2": "S_flower_0.7",
+   "50_0": "S_flower_0.7",
+   "50_1": "S_flower_0.7",
+   "50_2": "S_flower_0.7"
+  }
+ },
+ "gf_test": {
+  "pick800": {
+   "5_0": "I_crop_0.6",
+   "5_1": "I_crop_0.6",
+   "5_2": "I_crop_0.6",
+   "10_0": "I_crop_0.6",
+   "10_1": "I_crop_0.6",
+   "10_2": "I_crop_0.6",
+   "20_0": "I_crop_0.6",
+   "20_1": "I_crop_0.6",
+   "20_2": "I_crop_0.6",
+   "50_0": "I_crop_0.6",
+   "50_1": "I_crop_0.6",
+   "50_2": "I_crop_0.6"
+  },
+  "pick3200": {
+   "5_0": "I_crop_0.6",
+   "5_1": "I_crop_0.6",
+   "5_2": "I_crop_0.6",
+   "10_0": "I_crop_0.6",
+   "10_1": "I_crop_0.6",
+   "10_2": "I_crop_0.6",
+   "20_0": "I_crop_0.6",
+   "20_1": "I_crop_0.6",
+   "20_2": "I_crop_0.6",
+   "50_0": "I_crop_0.6",
+   "50_1": "I_plant+flower_0.6",
+   "50_2": "I_green plant_0.6"
+  }
+ },
+ "va_test": {
+  "pick800": {
+   "5_0": "I_vegetation+leaf_0.2",
+   "5_1": "I_vegetation+leaf_0.2",
+   "5_2": "I_plant+leaf_0.2",
+   "10_0": "S_green plant_0.7",
+   "10_1": "S_crop_0.7",
+   "10_2": "S_crop_0.7",
+   "20_0": "S_crop_0.7",
+   "20_1": "S_plant_0.5",
+   "20_2": "S_vegetation_0.7",
+   "50_0": "S_crop_0.7",
+   "50_1": "S_crop_0.7",
+   "50_2": "S_crop_0.7"
+  },
+  "pick3200": {
+   "5_0": "I_vegetation+leaf_0.2",
+   "5_1": "I_vegetation+leaf_0.2",
+   "5_2": "I_plant+flower_0.2",
+   "10_0": "S_crop_0.7",
+   "10_1": "S_crop_0.7",
+   "10_2": "S_green plant_0.5",
+   "20_0": "S_crop_0.7",
+   "20_1": "S_green plant_0.5",
+   "20_2": "S_crop_0.7",
+   "50_0": "S_vegetation_0.7",
+   "50_1": "S_crop_0.7",
+   "50_2": "S_crop_0.7"
+  }
+ },
+ "cw_test": {
+  "pick800": {
+   "5_0": "S_crop_0.7",
+   "5_1": "S_crop_0.7",
+   "5_2": "S_green plant_0.7",
+   "10_0": "S_crop_0.7",
+   "10_1": "S_crop_0.7",
+   "10_2": "S_green plant_0.7",
+   "20_0": "S_green plant_0.7",
+   "20_1": "S_vegetation_0.7",
+   "20_2": "S_crop_0.7"
+  },
+  "pick3200": {
+   "5_0": "S_plant_0.7",
+   "5_1": "S_crop_0.7",
+   "5_2": "S_green plant_0.7",
+   "10_0": "S_crop_0.7",
+   "10_1": "S_leaves_0.5",
+   "10_2": "S_green plant_0.7",
+   "20_0": "S_green plant_0.7",
+   "20_1": "S_plant_0.7",
+   "20_2": "S_crop_0.7"
+  }
+ },
+ "irf_test": {
+  "pick800": {
+   "5_0": "S_weed_0.5",
+   "5_1": "S_weed_0.5",
+   "5_2": "S_weed_0.5",
+   "10_0": "S_green plant_0.5",
+   "10_1": "S_plant_0.3",
+   "10_2": "S_plant_0.3",
+   "20_0": "I_crop_0.4",
+   "20_1": "S_weed_0.5",
+   "20_2": "S_plant_0.3"
+  },
+  "pick3200": {
+   "5_0": "S_plant_0.5",
+   "5_1": "S_plant_0.5",
+   "5_2": "S_weed_0.5",
+   "10_0": "S_weed_0.5",
+   "10_1": "S_weed_0.5",
+   "10_2": "S_plant_0.3",
+   "20_0": "I_plant+leaf_0.4",
+   "20_1": "S_weed_0.5",
+   "20_2": "S_plant_0.3"
+  }
+ },
+ "pb_val": {
+  "pick800": {
+   "5_0": "S_leaves_0.5",
+   "5_1": "S_leaves_0.5",
+   "5_2": "S_leaves_0.5",
+   "10_0": "S_leaves_0.5",
+   "10_1": "S_leaves_0.5",
+   "10_2": "S_leaves_0.5",
+   "20_0": "S_leaves_0.5",
+   "20_1": "I_crop_0.6",
+   "20_2": "S_leaves_0.5",
+   "50_0": "S_leaves_0.5",
+   "50_1": "S_leaves_0.5",
+   "50_2": "S_leaves_0.5"
+  },
+  "pick3200": {
+   "5_0": "S_leaf_0.3",
+   "5_1": "S_leaf_0.3",
+   "5_2": "S_leaf_0.3",
+   "10_0": "S_leaf_0.3",
+   "10_1": "S_leaf_0.3",
+   "10_2": "S_leaf_0.3",
+   "20_0": "S_leaf_0.3",
+   "20_1": "S_leaf_0.3",
+   "20_2": "S_leaf_0.3",
+   "50_0": "S_leaf_0.3",
+   "50_1": "S_leaves_0.5",
+   "50_2": "S_leaf_0.3"
+  }
+ }
+}

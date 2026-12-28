@@ -321,3 +321,112 @@ than the server file times: the first tile set (later superseded) was written 13
 13:46–13:47 CET. The annotation exports are named in UTC (13:28Z = 14:28 CET; the final export 13:47Z = 14:48 CET), so
 labelling took place between 13:47 and 14:48 CET, which fits the recorded active time (36.7 and 45 min). The order
 registration -> tile generation -> labelling -> label freeze -> experiment registration (15:20) is unchanged.
+
+---
+
+# Additions after version 1.0.0 of this repository (rows 17 to 21 of Supplementary Table S1)
+
+Version note, 2026-12-28. The entries above are unchanged. The five entries below were added to this file after version 1.0.0
+had been released, together with their code (`code/run_steps.sh`, `code/run_transfer.sh`) and per-image results. They describe analyses that were added after all results
+of rows 1 to 16 had been seen, including the eval results. Each was written before its own results existed, except where the entry says
+otherwise. They are condensed from the working log and give the outcome next to the plan. Times of day, launch and scheduling details,
+path tests and technical restarts that do not affect a result are not listed.
+The rule R1, called "support-only decision rule" above, is called "cross-validation decision rule" in the paper, because it also uses a learning rate and
+output mode selected on tune; only the name has changed.
+
+## 2026-12-26 — Teacher-student test on PB (row 17; written before any result of this test)
+Status: exploratory, added later. Known at this time: all earlier results, PB eval included (FT - L = +.058 on PB for k>=5); an earlier
+development test of a student trained from zero-shot SAM 3 pseudo-labels (PB, k=5; +.009 over its teacher network, not used as a component);
+eval results of the fine-tuned SAM 3 in both output modes at lr 1e-5, of L with 800 steps and of the full-data reference. Not known: the
+mean of the two modes, L with 1600 steps, both students.
+Question: can SAM 3 fine-tuned on k labels teach the small network through the unlabelled tune images?
+- Data: PB, k = 5 and 10, seeds 0-2 (six draws, the draws used everywhere). Unlabelled images: the other pb_tune images; their labels are
+  not read. Eval: pb_val (772 images).
+- Fine-tuned teacher: sam3_ft.py recipe, lr fixed at 1e-5, 300 steps, prompt = best mode-I IoU on the support. Output = mean of the soft
+  I and S maps, threshold .5. Modes I and S alone are recorded, never selected.
+- Students: SegFormer-B5, 1600 steps, half of each batch true labels, hard pseudo-labels on every pixel. Two teachers: the fine-tuned SAM 3,
+  and zero-shot SAM 3 at the agreement-selected variant.
+- Controls: L with 800 and with 1600 steps. The full-data reference is reported only.
+- Criterion, both parts needed, means over the six draws: (1) student of the fine-tuned teacher minus the better L >= +.02, where the better L is the
+  step count (800 or 1600) with the higher eval mean; (2) student of the fine-tuned teacher minus student of the zero-shot teacher > 0, with a
+  95% paired bootstrap interval over images that excludes 0.
+- If either part fails, the test is not extended to VA and GF, and the paper reports that it was run after the main results and did
+  not meet its criterion.
+
+Outcome: **criterion not met.** Part 1 failed: +.0044 [+.0031, +.0057] over L with 1600 steps (+.0282 over L with 800 steps), against the
+required +.02. Part 2 was met: +.0194 [+.0177, +.0213]. VA and GF were not run.
+The control showed that L with 1600 steps scored +.0238 above L with 800 steps on these six draws. A post-hoc analysis of the same draws
+then gave fusion with the 1600-step network +.0068 over fusion with the 800-step network; FT stayed ahead. These PB values motivated row 18.
+
+## 2026-12-26 — 1600 training steps for the small network (row 18)
+Status: added later. Known at this time: the PB results above (k=5 and 10, seeds 0-2). No 1600-step IoU existed for the other
+five datasets. The 800 steps of the main experiments were a fixed setting that had not been tuned.
+Aim: sensitivity of the comparison to the number of steps. 800 steps stay the setting of the main table whatever the result.
+- Run: L with 1600 steps, all else equal. Fuse with 1600 steps: the SAM 3 variant is chosen again by agreement with the 1600-step network on the
+  unlabelled tune images. Secondary: the variant chosen with the 800-step network.
+- Comparisons per dataset x k: 1600 minus 800 steps for L and Fuse; Fuse - L; Fuse - ZS; Fuse - FT with the FT configuration of the main
+  table in each of its three runs. Paired bootstrap over images (10,000), 95%, on means over the draws. Robustness label as in R2.
+  The 1% empty-support guard applies unchanged to both step counts.
+- All cells are reported whatever the direction, and a changed label is stated in the main text.
+- Extent. First planned: k = 5 and 10, three draws. It was extended three times while the runs were in progress: to five draws; to all 22 cells
+  with k>=5; and to k=1. The first extension followed from the 800-step labels, four of which depend on the number of draws. At each extension no
+  1600-step IoU of RF, GF, VA, CW or IRF had been computed or seen; the PB values above were known.
+- Primary analysis: the 22 cells with k>=5, five draws. k=1 is reported apart because the results vary strongly between support draws.
+
+Outcome: 20 of 22 labels unchanged; CW k=10 changed from var to +, CW k=20 from - to ns. At k=1 one of six labels changed (RF, ns to -).
+
+## 2026-12-26 — 3200 steps and selection of the step count on tune (row 19)
+Status: added later, while the 1600-step runs were in progress. Known at this time: the PB values above and the SAM 3 variants chosen with
+some of the 1600-step networks (chosen without labels). No 1600-step IoU of RF, GF, VA, CW or IRF and no 3200-step result existed.
+Reasons: 1600 steps are as arbitrary as 800 and do not show whether the network has converged; the FT learning rate and output mode are
+selected on tune while the step count of L was not, which may put L at a disadvantage.
+- Run: L with 3200 steps, k>=5 (22 cells), seeds 0-2.
+- Analysis 1: L and Fuse at 800, 1600 and 3200 steps on the same three draws, each against FT. Fuse uses the variant chosen with the network
+  of that step count.
+- Analysis 2: one step count per dataset x k from {800, 1600, 3200}, by the per-k rule of FT: mean IoU of L over seeds 0-2 on the first 100
+  tune images without the support images; ties -> fewer steps. It is used for both L and Fuse, then compared with FT by the robustness rule.
+  The eval split plays no part in the selection. The step count uses tune labels, as FT does. A pick of 3200 is at the edge of the grid
+  and is reported as such.
+- All step counts and both analyses are reported whatever the direction. 800 steps stay the setting of the main table.
+
+Outcome: 800, 1600 and 3200 steps were selected in 3, 9 and 10 cells. With the selected step count 18 of 22 labels are the same as with 800 steps on the same
+draws; four moved towards fusion: RF k=50 (- to var), CW k=5 (var to +), CW k=10 (ns to +) and CW k=20 (- to +, 21 eval images). The tune IoU of L
+on PB was still rising at 3200 steps at every k.
+Not done: k=1 with 3200 steps, longer training, and the decision rule, FT+L, the explanatory analyses and the U-Net and DeepLabv3+ learners with
+other step counts.
+
+## 2026-12-26 — Fusion against the small network alone (row 20; written after the entry of row 17 and before its results, and before the entry of row 18)
+Status: post-hoc, exploratory. Known at this time: all results of rows 1 to 16, including the cell means of both methods on eval. The intervals of
+their difference had not been computed.
+- Fuse as in the main table (800 steps, label-free variant, empty-support guard) minus L alone (800 steps, one training run), same five draws, all 28 cells.
+- Mean difference over the draws per image, paired bootstrap over images (10,000), 95%. "+" / "-": interval excludes zero, otherwise ns. No correction for
+  multiple comparisons.
+- The same entry defined a description of the spread between draws and between FT runs; it is not used in the paper.
+
+Outcome: + in 22 of 28 cells, ns in 6 (GF k=5, 10, 20 and 50, IRF k=10 and 20), - in none. Added to the paper later: in 6 of the 9 cells
+where fusion robustly beats FT, L alone does so as well (GF k=10, CW k=1, IRF at every k). Without the guard (added later) the counts are the same; the
+difference falls from .291 to .025 at GF k=1 and from .262 to .093 at PB k=1, the two cells where the guard fires.
+
+## 2026-12-28 — Comparison with the k labels only (row 21; rule written before its own results)
+Status: exploratory, added later. Known at this time: all results above, including the FT grid on eval (`ftgrid`), the per-k picks of every dataset on its own
+tune split and the labels of the main table.
+Question: does the comparison change when neither method uses labels of the target dataset beyond the k images?
+- FT configuration for target dataset d and size k: of the ten configurations of the first grid (five learning rates, output mode I or S), the one with the
+  highest tune score averaged over the other datasets that have this k. Tune score: mean over draws 0-2 of the mean IoU on the non-support tune images,
+  from the stored runs. Nothing of d and no eval value enters. Ties: smaller learning rate, then mode I.
+- Fuse: L with 800 steps, SAM 3 variant by the label-free agreement, without the empty-support guard, which falls back to a variant chosen on tune labels. Fuse with
+  the guard is given for comparison only.
+- FT runs on eval, draws 0-4: stored runs with the same learning rate and k where they exist, otherwise new runs with unchanged settings.
+- All 28 cells are reported whatever the direction, with the change of FT against the main table and the number of changed signs.
+- Three runs per cell were planned if they fitted a fixed amount of computing time. They did not, so one run per cell is used for all cells, as the rule provided,
+  and the word robust is not used. Fixed before any value was computed: the sign of the 95% interval of the first run, compared with the
+  same single-run sign of the main table (Fuse with the guard against the first per-k FT run).
+- 22 cells had a stored run and were computed first; the runs of the other six (PB k=1, 5, 50; IRF k=5, 10, 20) followed with the picks and the rule unchanged.
+- Limits: the fusion was developed on the five public datasets; the FT configuration comes from labelled images of the other datasets.
+
+Outcome: Fuse + in 11 cells, - in 14, ns in 3; the same single-run count for the main table is 9, 14 and 5. Five signs differ: RF k=5, GF k=5 and CW k=10 (ns to +)
+and CW k=20 (- to ns) because of the FT configuration, GF k=1 (+ to -) because of the missing guard. With the guard: 12, 13 and 3. FT with the transferred
+configuration against the main FT (first runs): lower in 18 cells, higher in 3, ns in 7; mean -.008, largest change -.091 (GF k=5). The configuration ranked second was
+at most .015 (k=1) and .003 (k>=5) below the chosen one in mean tune score. In the seven cells with three stored runs the sign is the same in every run except
+at GF k=10 (+, +, ns). Simple means over cells of Fuse - FT (added later): +.003 for the 22 cells with k>=5 (Fuse + in 9, - in 11, ns in 2; largest deficit .035 for
+Fuse, .095 for FT) and -.072 for the six cells with k=1.

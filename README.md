@@ -19,14 +19,15 @@ with all choices fixed on a separate tune split and reported on an eval split.
 ```
 code/               experiment scripts (Python)
 code/annotation/    tools used to build and label the IRF dataset
-results/            per-image results behind every number of the paper (gzip CSV, 20 MB)
+results/            per-image results behind every number of the paper (gzip CSV, 37 MB)
 DATA.md             where to get each dataset and where to put it
 ```
 
 ## Analysis plan
 
 [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) holds the timestamped entries in which each analysis was specified,
-in the order they were written.
+in the order they were written. The analyses added after version 1.0.0 (training steps of the small network, teacher-student test,
+fusion against the small network alone, comparison with the k labels only) are at the end of the file, under their own heading and version note.
 
 ## Install
 
@@ -62,15 +63,26 @@ Secondary baselines and analyses (Supplementary material): `sam3_fewshot.py` (pr
 support, exemplars, prompt tuning), `baseline_cnn.py` (U-Net / DeepLabv3+ learners), `sam3_dump_maps.py`,
 `h1_errdecomp.py`, `h1_report.py`, `h2_fusion_gain.py`, `h4_agree_reliability.py`, `r1_4way.py`, `ft_oracle_lr.py`.
 
+Analyses added later (Supplementary material, rows 17 to 19 of Table S1): `run_steps.sh` runs them in order, after the main pipeline.
+`sam3_ts.py` (with `sam3_pseudo.py`) is the teacher-student test, `sam3_steps.py` and `sam3_steps3200.py` train the small network for 1600
+and 3200 steps, `sam3_steps_score.py` and `sam3_steps3200_score.py` compute the per-image IoU, and `sam3_steps_report.py`,
+`sam3_steps3200_report.py` and `sam3_ts_report.py` compute the comparisons. Rows 20 and 21: `transfer_select.py` picks the FT configuration from the tune scores
+of the other datasets, `run_transfer.sh` makes the six missing FT runs (`ft_transfer_lr*.csv.gz`), and `transfer_report.py` computes the comparison.
+
 ## Reproduce every number of the paper (no GPU)
 
 ```bash
 cd code
 python make_numbers.py ../results <out_dir>
+python make_steps_numbers.py ../results <out_dir>
+python make_klabel_numbers.py ../results <out_dir>
 ```
 
-This writes `numbers.tex`, the tables and the data of Figure 3, using only `results/`. It repeats the
-statistics of the report scripts exactly (same loops, same random draws). `export_bundle.py` is the script
+The first command writes `numbers.tex`, the tables and the data of Figure 3, using only `results/`. It repeats the
+statistics of the report scripts exactly (same loops, same random draws). The second command writes `numbers_steps.tex` and the two
+supplementary tables on the training steps, from `steps1600.csv.gz`, `steps3200.csv.gz` and `teacher_student.csv.gz`; the columns of these
+files are described in `export_steps_bundle.py`. The third command uses the output of the first one and writes `numbers_klabel.tex` and the supplementary
+tables on fusion against the small network alone and on the comparison with the k labels only. `export_bundle.py` is the script
 that built `results/` from the raw run folders; `make_fig_examples.py` draws Figure 2; `fig_masks.py` (GPU) and `make_fig_masks.py` produce the mask figure
 (Figure 4); `make_numbers.py` also writes the data of Figures 3 and 5.
 
